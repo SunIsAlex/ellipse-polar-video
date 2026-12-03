@@ -584,36 +584,38 @@
       return;
     }
 
-    if (mode === "intuition_similarity") {
+    if (mode === "sim_reduction") {
       const map = makeMapper(W, H, W * 0.43, H * 0.55, 62);
       drawGridAndAxes(ctx, map, items, true);
-      const sweep = 0.36 + 0.12 * Math.sin(localP * Math.PI * 1.5);
+      const sweep = 0.36 + 0.10 * Math.sin(localP * Math.PI * 1.6);
       const g = solveEllipseGeometry(3.2, 2.0, [4.8, 1.8], sweep);
 
-      // Highlight the two pairs of similar triangles!
-      const sim1Alpha = 0.25 + 0.35 * smoothstep(0.05, 0.45, localP);
-      const sim2Alpha = 0.25 + 0.35 * smoothstep(0.35, 0.75, localP);
+      // Progressive two-stage similar-triangle highlight
+      const sim1Alpha = 0.25 + 0.50 * smoothstep(0.02, 0.32, localP);
+      const sim2Alpha = 0.10 + 0.65 * smoothstep(0.32, 0.66, localP);
+      const midAlpha = smoothstep(0.62, 0.88, localP);
+
       drawFilledPoly(ctx, map, [g.R, g.A, g.P], C.cyanSoft, C.cyan, sim1Alpha * 0.65);
       drawFilledPoly(ctx, map, [g.R, g.K, g.M], "rgba(124,200,255,0.28)", C.cyan, sim1Alpha);
       drawFilledPoly(ctx, map, [g.N, g.P, g.A], C.amberSoft, C.amber, sim2Alpha * 0.55);
       drawFilledPoly(ctx, map, [g.N, g.M, g.Q], "rgba(232,184,102,0.28)", C.amber, sim2Alpha);
 
       drawEllipseCurve(ctx, map, 3.2, 2.0, 1, C.ivory, 2.0);
-      drawLineSeg(ctx, map, g.P, g.A, C.amber, 2.0);
-      drawLineSeg(ctx, map, g.P, g.B, C.amber, 1.4, [], 0.55);
-      drawLineSeg(ctx, map, g.A, g.B, C.cyan, 1.6, [5, 4], 0.7);
-      drawLineSeg(ctx, map, g.P, g.N, C.cyan, 2.0);
-      drawLineSeg(ctx, map, g.M, g.Q, C.emerald, 2.2);
-      drawLineSeg(ctx, map, g.N, g.A, C.amber, 2.0);
-      drawMidpointTicks(ctx, map, g.M, g.K, g.Q, C.emerald, 1);
+      drawLineSeg(ctx, map, g.P, g.A, C.amber, 2.1);
+      drawLineSeg(ctx, map, g.P, g.B, C.amber, 1.4, [], 0.5);
+      drawLineSeg(ctx, map, g.A, g.B, C.cyan, 1.7, [5, 4], 0.75);
+      drawLineSeg(ctx, map, g.P, g.N, C.cyan, 2.1);
+      drawLineSeg(ctx, map, g.M, g.Q, C.emerald, 2.3);
+      drawLineSeg(ctx, map, g.N, g.A, C.amber, 2.1);
+      drawMidpointTicks(ctx, map, g.M, g.K, g.Q, C.emerald, 0.45 + 0.55 * midAlpha);
 
       drawPoint(ctx, map, g.P, C.amber, 5);
       drawPoint(ctx, map, g.A, C.amber, 4.5);
       drawPoint(ctx, map, g.B, C.amber, 4);
-      drawPoint(ctx, map, g.M, C.cyan, 4.2);
-      drawPoint(ctx, map, g.N, C.cyan, 4.2);
-      drawPoint(ctx, map, g.R, C.crimson, 4.5);
-      drawPoint(ctx, map, g.K, C.emerald, 4.5);
+      drawPoint(ctx, map, g.M, C.cyan, 4.3);
+      drawPoint(ctx, map, g.N, C.cyan, 4.3);
+      drawPoint(ctx, map, g.R, C.crimson, 4.6);
+      drawPoint(ctx, map, g.K, C.emerald, 4.8, 1, midAlpha > 0.3);
       drawPoint(ctx, map, g.Q, C.amber, 4.8);
 
       labelStandardPoints(items, map, g, { qKey: "pt_Qp" });
@@ -694,6 +696,72 @@
       pushBadge(items, "chip_cr", C.amber);
       pushChip(items, "chip_pencil", C.cyan, 0);
       pushChip(items, "chip_harm", C.emerald, 1);
+      flushOverlay(overlayEl, items);
+      return;
+    }
+
+    if (mode === "projective_kill") {
+      const map = makeMapper(W, H, W * 0.40, H * 0.55, 60);
+      drawGridAndAxes(ctx, map, items, true);
+      const sweep = 0.38 + 0.08 * Math.sin(localP * Math.PI * 1.4);
+      const g = solveEllipseGeometry(3.2, 2.0, [4.8, 1.8], sweep);
+
+      drawEllipseCurve(ctx, map, 3.2, 2.0, 1, C.ivory, 1.9);
+      drawLineSeg(ctx, map, g.P, g.B, C.amber, 1.3, [], 0.45);
+      drawLineSeg(ctx, map, g.P, g.N, C.muted, 1.5, [4, 4], 0.55);
+
+      // 4 Harmonic Pencil Rays radiating from A: AP, AB, AM, AN
+      const rayP = smoothstep(0.02, 0.32, localP);
+      drawExtendedLine(ctx, map, g.A, g.P, 0.4, 1.4, C.amber, 2.2, [], 0.95, true);
+      drawExtendedLine(ctx, map, g.A, g.B, 0.4, 0.7, C.cyan, 2.0, [], 0.4 + 0.55 * rayP);
+      drawExtendedLine(ctx, map, g.A, g.M, 0.4, 1.0, C.cyan, 2.0, [], 0.4 + 0.55 * rayP);
+      drawExtendedLine(ctx, map, g.A, g.N, 0.4, 0.6, C.amber, 2.2, [], 0.4 + 0.6 * rayP, true);
+
+      // Parallel transversal l || AP heading right toward infinity
+      const cutP = smoothstep(0.28, 0.68, localP);
+      if (cutP > 0.02) {
+        drawExtendedLine(ctx, map, g.Q, g.M, 0.5, 3.1 * cutP, C.emerald, 2.4, [], 0.95, true);
+        // Directional arrow on l and AP pointing to infinity
+        const dVec = [g.P[0] - g.A[0], g.P[1] - g.A[1]];
+        const dLen = Math.hypot(dVec[0], dVec[1]) || 1;
+        const ux = dVec[0] / dLen;
+        const uy = dVec[1] / dLen;
+        const tipAP = [g.P[0] + ux * 1.15, g.P[1] + uy * 1.15];
+        const tipL = [g.M[0] + ux * 2.85 * cutP, g.M[1] + uy * 2.85 * cutP];
+        for (const [pt, col] of [[tipAP, C.amber], [tipL, C.emerald]]) {
+          const [tx, ty] = map.toPx(pt);
+          ctx.save();
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.moveTo(tx + 7, ty);
+          ctx.lineTo(tx - 5, ty - 4.5);
+          ctx.lineTo(tx - 5, ty + 4.5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+        const [ix, iy] = map.toPx([tipL[0] + 0.25, (tipAP[1] + tipL[1]) * 0.5]);
+        pushLabel(items, map.w, map.h, ix, iy, "pt_inf", C.cyan, "20px");
+      }
+
+      const midP = smoothstep(0.58, 0.88, localP);
+      if (midP > 0.05) {
+        drawMidpointTicks(ctx, map, g.M, g.K, g.Q, C.emerald, midP);
+      }
+
+      drawPoint(ctx, map, g.P, C.amber, 5);
+      drawPoint(ctx, map, g.A, C.amber, 5.5, 1, true);
+      drawPoint(ctx, map, g.B, C.amber, 4.2);
+      drawPoint(ctx, map, g.M, C.cyan, 4.5);
+      drawPoint(ctx, map, g.R, C.crimson, 4.4);
+      drawPoint(ctx, map, g.N, C.cyan, 4.5);
+      drawPoint(ctx, map, g.K, C.emerald, 5.0, Math.max(0.4, cutP), true);
+      drawPoint(ctx, map, g.Q, C.amber, 5.0, Math.max(0.4, cutP), true);
+
+      labelStandardPoints(items, map, g, { qKey: "pt_Qp" });
+      pushBadge(items, "chip_inf", C.emerald);
+      pushChip(items, "chip_pencil", C.amber, 0);
+      pushChip(items, "chip_inf_dir", C.cyan, 1);
       flushOverlay(overlayEl, items);
       return;
     }

@@ -68,53 +68,30 @@ RAW_BEATS = [
         "sfx_rel": [(0.05, "whoosh", 0.38), (0.45, "pop", 0.36), (0.82, "tick", 0.32)],
     },
     {
-        "id": "bb_similarity",
-        "act": "ACT II · 03 / BLACKBOARD I",
-        "view": "view-blackboard",
-        "bb_index": 1,
-        "spoken": (
-            "第一步，我们在黑板上用相似三角形完成比例翻译。"
-            "记交点分别为R和Q撇，把过P的割线写成向量参数式，设P点参数为0，M、R、N的参数分别为tM、tR、tN。"
-            "在三角形RPA中，因为MK平行于PA，向量MK就等于一减tM除以tR，倍的向量PA。"
-            "同理在三角形NPA中，向量MQ撇等于一减tM除以tN，倍的向量PA。"
-            "因此K是MQ撇中点，等价于向量MQ撇等于两倍向量MK。"
-            "两边消去向量PA再整理，就得到核心目标：tR分之二，等于tM分之一加上tN分之一。"
-        ),
-        "segments": [
-            ("① 设 R = MN ∩ AB，Q' = AN ∩ ℓ(M∥PA)；② 令割线 X(t) = P + t·d⃗。",
-             "① Define R and Q'; ② Parametrize secant X(t) = P + t·d with t_P = 0."),
-            ("③ 由 △RKM ∼ △RAP，得 MK⃗ = (1 − t_M/t_R) PA⃗。",
-             "③ By △RKM ∼ △RAP, vector MK = (1 − t_M/t_R)·PA."),
-            ("④ 同理 △NMQ' ∼ △NPA，得 MQ'⃗ = (1 − t_M/t_N) PA⃗。",
-             "④ Similarly, △NMQ' ∼ △NPA gives MQ' = (1 − t_M/t_N)·PA."),
-            ("⑤ K 为中点 ⇔ MQ'⃗ = 2 MK⃗；⑥ 消去 PA⃗，化简得 2/t_R = 1/t_M + 1/t_N。",
-             "⑤ Midpoint ⇔ MQ' = 2·MK; ⑥ Canceling PA yields the harmonic target: 2/t_R = 1/t_M + 1/t_N."),
-        ],
-        "sfx_rel": [
-            (0.03, "whoosh", 0.35), (0.17, "tick", 0.30), (0.33, "tick", 0.30),
-            (0.50, "tick", 0.30), (0.67, "tick", 0.30), (0.85, "chime", 0.50),
-        ],
-    },
-    {
-        "id": "intuition_similarity",
-        "act": "ACT II · 04 / SIMILAR TRIANGLES",
+        "id": "sim_reduction",
+        "act": "ACT II · 03 / SIMILAR TRIANGLES",
         "view": "view-split",
         "spoken": (
-            "回到图形上看，这两组相似三角形就像两把嵌套的比例尺。"
-            "无论是M靠近P，还是反过来N靠近P，带符号的参数tM、tR、tN都会自动把方向包进去。"
-            "只要调和平均关系2除以tR等于1除以tM加1除以tN成立，线段MK和KQ就永远严格相等。"
+            "看着左边的图形，两组相似三角形直接帮我们完成比例翻译。"
+            "设过P的割线为X(t)等于P加t倍的d向量，M、R、N对应的参数为tM、tR、tN。"
+            "在蓝色三角形RKM相似于RAP中，向量MK等于一减tM除以tR，倍的向量PA。"
+            "同理在金色三角形NMQ撇相似于NPA中，向量MQ撇等于一减tM除以tN，倍的向量PA。"
+            "因此K是中点等价于向量MQ撇等于两倍向量MK，消去PA并整理，目标瞬间化为tR分之二等于tM分之一加tN分之一。"
+            "无论M、N前后顺序如何，有向参数都会自动把方向包进去。"
         ),
         "segments": [
-            ("两组相似三角形 △RKM ∼ △RAP 与 △NMQ' ∼ △NPA 构成嵌套比例尺。",
-             "The two nested similar triangles lock the parallel lengths directly to t_M, t_R, t_N."),
-            ("有向参数自动兼容 M、N 前后顺序，只要 2/t_R = 1/t_M + 1/t_N，必有 MK = KQ。",
-             "Signed parameters handle both M, N orders; 2/t_R = 1/t_M + 1/t_N guarantees MK = KQ."),
+            ("设割线 X(t) = P + t·d⃗，蓝影 △RKM ∼ △RAP 直接给出 MK⃗ = (1 − tₘ/tᵣ) PA⃗。",
+             "With X(t) = P + t·d, blue △RKM ∼ △RAP gives MK = (1 − tₘ/tᵣ)·PA right beside the figure."),
+            ("同理金影 △NMQ' ∼ △NPA 给出 MQ'⃗ = (1 − tₘ/tₙ) PA⃗。",
+             "Gold △NMQ' ∼ △NPA likewise gives MQ' = (1 − tₘ/tₙ)·PA."),
+            ("K 为中点 ⇔ MQ'⃗ = 2 MK⃗ ⇔ 2/tᵣ = 1/tₘ + 1/tₙ，有向参数自动兼容 M、N 顺序。",
+             "Midpoint ⇔ MQ' = 2·MK ⇔ 2/tᵣ = 1/tₘ + 1/tₙ; signed parameters handle both M, N orders."),
         ],
-        "sfx_rel": [(0.06, "whoosh", 0.36), (0.45, "pop", 0.35), (0.85, "chime", 0.42)],
+        "sfx_rel": [(0.05, "whoosh", 0.36), (0.35, "pop", 0.34), (0.68, "tick", 0.32), (0.88, "chime", 0.48)],
     },
     {
         "id": "chord_of_contact",
-        "act": "ACT III · 05 / POLAR & PARAMETRIC SECANT",
+        "act": "ACT III · 04 / POLAR & PARAMETRIC SECANT",
         "view": "view-split",
         "spoken": (
             "目标已经明确，现在用高中解析几何一举攻破它。"
@@ -133,11 +110,11 @@ RAW_BEATS = [
     },
     {
         "id": "bb_vieta",
-        "act": "ACT III · 06 / BLACKBOARD II",
+        "act": "ACT III · 05 / BLACKBOARD",
         "view": "view-blackboard",
-        "bb_index": 2,
+        "bb_index": 1,
         "spoken": (
-            "第二步，我们在黑板上完成联立与韦达定理消元。"
+            "这一步计算量密集，我们在全屏黑板上完成联立与韦达定理消元。"
             "为了看清结构，先记三个常数A0、B0、C0，其中C0就是P点代入椭圆左式减一，显然大于零。"
             "把参数方程代入切点弦AB，展开只剩一次项，直接解出tR等于负的B0分之C0。"
             "再把参数方程代入椭圆方程，整理成关于t的二次方程：A0 t方加2 B0 t加C0等于0。"
@@ -148,12 +125,12 @@ RAW_BEATS = [
         "segments": [
             ("① 令 A₀ = cos²θ/a² + sin²θ/b²，B₀ = x₀cosθ/a² + y₀sinθ/b²，C₀ = x₀²/a² + y₀²/b² − 1。",
              "① Define constants A₀, B₀, C₀ cleanly from the secant direction and P(x₀, y₀)."),
-            ("② 代入切点弦 AB，直接解出唯一交点参数 t_R = −C₀ / B₀。",
-             "② Substituting into chord AB immediately gives t_R = −C₀ / B₀."),
-            ("③ 代入椭圆方程得 A₀t² + 2B₀t + C₀ = 0；④ 韦达定理给出 t_M + t_N 与 t_M t_N。",
+            ("② 代入切点弦 AB，直接解出唯一交点参数 tᵣ = −C₀ / B₀。",
+             "② Substituting into chord AB immediately gives tᵣ = −C₀ / B₀."),
+            ("③ 代入椭圆方程得 A₀t² + 2B₀t + C₀ = 0；④ 韦达定理给出 tₘ + tₙ 与 tₘtₙ。",
              "③ Ellipse intersection gives A₀t² + 2B₀t + C₀ = 0; ④ Apply Vieta's formulas."),
-            ("⑤ 相除时 A₀ 完美约去：1/t_M + 1/t_N = −2B₀/C₀；⑥ 恰等于 2/t_R，证毕！",
-             "⑤ A₀ cancels cleanly: 1/t_M + 1/t_N = −2B₀/C₀ = 2/t_R ⇒ A, N, Q collinear!"),
+            ("⑤ 相除时 A₀ 完美约去：1/tₘ + 1/tₙ = −2B₀/C₀；⑥ 恰等于 2/tᵣ，证毕！",
+             "⑤ A₀ cancels cleanly: 1/tₘ + 1/tₙ = −2B₀/C₀ = 2/tᵣ ⇒ A, N, Q collinear!"),
         ],
         "sfx_rel": [
             (0.03, "whoosh", 0.35), (0.16, "tick", 0.30), (0.32, "tick", 0.30),
@@ -162,7 +139,7 @@ RAW_BEATS = [
     },
     {
         "id": "pole_polar_harmonic",
-        "act": "ACT IV · 07 / POLE & POLAR",
+        "act": "ACT IV · 06 / POLE & POLAR",
         "view": "view-split",
         "spoken": (
             "算完之后回头看：为什么A0会那么巧地被约掉？这不是巧合，而是射影几何中的极点与极线。"
@@ -173,41 +150,35 @@ RAW_BEATS = [
         "segments": [
             ("A₀ 神秘消去并非巧合：P 是椭圆的极点，切点弦 AB 正是 P 的极线。",
              "The cancellation of A₀ is no accident: P is the Pole and chord AB is its Polar."),
-            ("2/t_R = 1/t_M + 1/t_N 等价于交比 (P, R; M, N) = −1，即调和点列。",
-             "2/t_R = 1/t_M + 1/t_N is literally the Harmonic Range: cross-ratio (P, R; M, N) = −1."),
+            ("2/tᵣ = 1/tₘ + 1/tₙ 等价于交比 (P, R; M, N) = −1，即调和点列。",
+             "2/tᵣ = 1/tₘ + 1/tₙ is literally the Harmonic Range: cross-ratio (P, R; M, N) = −1."),
         ],
         "sfx_rel": [(0.05, "sub_drop", 0.44), (0.50, "pop", 0.36), (0.85, "chime", 0.42)],
     },
     {
-        "id": "bb_projective",
-        "act": "ACT IV · 08 / BLACKBOARD III",
-        "view": "view-blackboard",
-        "bb_index": 3,
+        "id": "projective_kill",
+        "act": "ACT IV · 07 / HARMONIC PENCIL TO ∞",
+        "view": "view-split",
         "spoken": (
-            "站在高观点下，这道题的证明只需要三秒钟。"
-            "第一，极点P与极线AB把割线调和分割，交比等于负1。"
-            "第二，从切点A把这四个点投影出去，得到一组交比仍为负1的调和线束。"
-            "第三，过M作平行于AP的截线，它依次交AB于K、交AN于Q撇。"
-            "第四，因为这条截线平行于AP，所以它与直线AP的交点跑到了无穷远处。"
-            "第五，交比在射影下保持不变，当第一个点取在无穷远时，交比直接退化成KQ撇除以KM等于负1。"
-            "第六，这就意味着向量KM等于负的向量KQ撇，K必然是MQ撇的中点，因此NQ直接过A，瞬间秒杀。"
+            "站在高观点下，盯着左图看，只需要三秒钟就能一眼穿破。"
+            "从切点A把P、R、M、N四个点投影出去，得到一组交比仍为负1的调和线束。"
+            "接着看过M平行于AP的绿色截线，因为它平行于AP，所以它与AP的交点就跑到了右方的无穷远点。"
+            "交比在射影下保持不变，当第一点取在无穷远时，交比直接退化成KQ撇除以KM等于负1，"
+            "K必然是MQ撇的中点，因此NQ直接过A，瞬间秒杀！"
         ),
         "segments": [
-            ("① 极点极线性质：(P, R; M, N) = −1；② 由 A 投影成调和线束 A(P, R; M, N) = −1。",
-             "① Pole-polar gives (P, R; M, N) = −1; ② Project from A to get harmonic pencil."),
-            ("③ 作平行截线 ℓ ∥ AP；④ ℓ 与 AP 交于无穷远点 ∞。",
-             "③ Cut the pencil with ℓ ∥ AP; ④ Parallel lines ℓ and AP meet at infinity ∞."),
-            ("⑤ 交比退化为 (∞, K; M, Q') = KQ' / KM = −1；⑥ 故 KM⃗ = −KQ'⃗，K 为中点！",
-             "⑤ Cross-ratio collapses to (∞, K; M, Q') = KQ'/KM = −1; ⑥ Hence K bisects MQ'!"),
+            ("从 A 点作中心投影，得调和线束 A(P, R; M, N) = (AP, AB; AM, AN) = −1。",
+             "Project from A to form the harmonic pencil A(P, R; M, N) = −1 right on the diagram."),
+            ("平行截线 ℓ ∥ AP 与射线 AP 交于无穷远点 ∞，依次交 AB、AN 于 K、Q'。",
+             "Cut the pencil with ℓ ∥ AP: parallel lines meet at ∞, while ℓ hits AB, AN at K, Q'."),
+            ("交比退化为 (∞, K; M, Q') = KQ'/KM = −1 ⇒ KM⃗ = −KQ'⃗，K 为中点秒杀！",
+             "Cross-ratio collapses to (∞, K; M, Q') = KQ'/KM = −1 ⇒ K bisects MQ' instantly!"),
         ],
-        "sfx_rel": [
-            (0.03, "whoosh", 0.35), (0.17, "tick", 0.30), (0.33, "tick", 0.30),
-            (0.50, "pop", 0.38), (0.68, "tick", 0.30), (0.86, "chime", 0.60),
-        ],
+        "sfx_rel": [(0.05, "whoosh", 0.36), (0.38, "pop", 0.38), (0.72, "tick", 0.32), (0.88, "chime", 0.58)],
     },
     {
         "id": "affine_and_conics",
-        "act": "ACT IV · 09 / AFFINE & CONIC UNITY",
+        "act": "ACT IV · 08 / AFFINE & CONIC UNITY",
         "view": "view-split",
         "spoken": (
             "不仅如此，通过一个仿射伸缩变换，把椭圆沿纵轴拉伸成圆，"
@@ -225,7 +196,7 @@ RAW_BEATS = [
     },
     {
         "id": "synthesis_matrix",
-        "act": "ACT V · 10 / METHOD MATRIX",
+        "act": "ACT V · 09 / METHOD MATRIX",
         "view": "view-synthesis",
         "spoken": (
             "我们来对比三种视角：纯设点硬算往往陷入泥潭；"
@@ -243,7 +214,7 @@ RAW_BEATS = [
     },
     {
         "id": "practice_exercise",
-        "act": "ACT V · 11 / GAOKAO DRILL",
+        "act": "ACT V · 10 / GAOKAO DRILL",
         "view": "view-exercise",
         "spoken": (
             "现在来实战检验一道高考压轴变形题。"
@@ -257,7 +228,7 @@ RAW_BEATS = [
         "segments": [
             ("【真题变式】椭圆 x²/4 + y²/3 = 1，P(4,0)，AN 交过 M 平行 PA 的直线于 Q，证 MQ 中点 K 在定直线上。",
              "Drill: On x²/4 + y²/3 = 1 with P(4,0), let Q = AN ∩ ℓ(M∥PA). Prove midpoint K of MQ lies on a fixed line."),
-            ("【思考提示 · 建议暂停】先写出 P(4,0) 的极线 AB，再联系调和线束或 2/t_R = 1/t_M + 1/t_N。",
+            ("【思考提示 · 建议暂停】先写出 P(4,0) 的极线 AB，再联系调和线束或 2/tᵣ = 1/tₘ + 1/tₙ。",
              "Hint (Pause to derive): Write the polar AB of P(4,0), then apply today's harmonic identity."),
             ("【答案揭晓】极线 AB 为 x = 1；由 (∞, K; M, Q) = −1 知 K ∈ AB，即 K 恒在定直线 x = 1 上。",
              "Solution: Polar AB is x = 1; by (∞, K; M, Q) = −1, midpoint K always lies on the fixed line x = 1."),
@@ -266,7 +237,7 @@ RAW_BEATS = [
     },
     {
         "id": "closing_circle",
-        "act": "ACT V · 12 / FULL CIRCLE",
+        "act": "ACT V · 11 / FULL CIRCLE",
         "view": "view-closing",
         "spoken": (
             "回到最初那条不停旋转的割线：M、N、K、Q在屏幕上不断起舞，"

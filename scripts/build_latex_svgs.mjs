@@ -44,6 +44,9 @@ const DISPLAY_SPECS = {
   bb1_6: String.raw`\text{整理得等价核心目标：}\quad \textcolor{#E8B866}{\frac{2}{t_R}} = \textcolor{#7CC8FF}{\frac{1}{t_M} + \frac{1}{t_N}}`,
 
   // Intuition & Chord of contact split cards
+  sim_step1: String.raw`\overrightarrow{MK} = \frac{t_R - t_M}{t_R}\overrightarrow{PA} = \left(1 - \frac{t_M}{t_R}\right)\overrightarrow{PA}`,
+  sim_step2: String.raw`\overrightarrow{MQ'} = \frac{t_N - t_M}{t_N}\overrightarrow{PA} = \left(1 - \frac{t_M}{t_N}\right)\overrightarrow{PA}`,
+  sim_step3: String.raw`1 - \frac{t_M}{t_N} = 2\left(1 - \frac{t_M}{t_R}\right) \iff \textcolor{#E8B866}{\frac{2}{t_R} = \frac{1}{t_M} + \frac{1}{t_N}}`,
   sim_ratio_pair: String.raw`\frac{\overrightarrow{MK}}{\overrightarrow{PA}} = 1 - \frac{t_M}{t_R},\qquad \frac{\overrightarrow{MQ'}}{\overrightarrow{PA}} = 1 - \frac{t_M}{t_N}`,
   polar_eq: String.raw`\text{切点弦 } AB:\;\; \textcolor{#E8B866}{\frac{x_0 x}{a^2} + \frac{y_0 y}{b^2} = 1}`,
   polar_isomorphism: String.raw`\frac{x_A x_0}{a^2} + \frac{y_A y_0}{b^2} = 1,\quad \frac{x_B x_0}{a^2} + \frac{y_B y_0}{b^2} = 1 \;\Longrightarrow\; \text{两点同构确定直线 } AB`,
@@ -57,8 +60,11 @@ const DISPLAY_SPECS = {
   bb2_5: String.raw`\frac{1}{t_M} + \frac{1}{t_N} = \frac{t_M + t_N}{t_M t_N} = \frac{-2B_0 / A_0}{C_0 / A_0} = \textcolor{#7CC8FF}{-\frac{2B_0}{C_0}}`,
   bb2_6: String.raw`\therefore\; \frac{1}{t_M} + \frac{1}{t_N} = \frac{2}{t_R} \implies Q' = Q \implies \textcolor{#6EE7B7}{A, N, Q \text{ 共线}}\;\;(\text{证毕})`,
 
-  // High-Perspective cards & Blackboard #3
+  // High-Perspective cards
   cross_ratio_def: String.raw`(P, R; M, N) = \frac{PM}{RM} : \frac{PN}{RN} = \frac{t_M(t_N - t_R)}{t_N(t_M - t_R)} = \textcolor{#E8B866}{-1}`,
+  proj_step1: String.raw`A(P, R; M, N) = (AP, AB; AM, AN) = \textcolor{#E8B866}{-1}`,
+  proj_step2: String.raw`\ell \parallel AP \;\Longrightarrow\; \ell \cap AP = \textcolor{#7CC8FF}{\infty},\quad \ell \cap AB = K,\;\; \ell \cap AN = Q'`,
+  proj_step3: String.raw`(\infty, K; M, Q') = \frac{KQ'}{KM} = -1 \implies \textcolor{#6EE7B7}{\overrightarrow{KM} = -\overrightarrow{KQ'}}`,
 
   bb3_1: String.raw`\text{极点 } P \text{ 与极线 } AB \text{ 调和分割割线 } PMN:\;\; \textcolor{#E8B866}{(P, R; M, N) = -1}`,
   bb3_2: String.raw`\text{由 } A \text{ 点作中心投影，得调和线束：}\;\; A(P, R; M, N) = (AP, AB; AM, AN) = -1`,
@@ -115,6 +121,7 @@ const DIAG_SPECS = {
   chip_cr: String.raw`(P, R; M, N) = -1`,
   chip_pencil: String.raw`A(P, R; M, N) = -1`,
   chip_inf: String.raw`(\infty, K; M, Q') = -1`,
+  chip_inf_dir: String.raw`\ell \parallel AP \to \infty`,
   chip_affine: String.raw`(x, y) \mapsto \left(x, \tfrac{a}{b}y\right)`,
   chip_ex_polar: String.raw`AB:\; x = 1`,
   chip_ex_P: String.raw`P(4, 0)`,
@@ -150,6 +157,8 @@ const DIAG_SPECS = {
   inl_pencil: String.raw`A(P, R; M, N) = -1`,
   inl_inf_cr: String.raw`(\infty, K; M, Q') = -1`,
   inl_inf: String.raw`\infty`,
+  inl_ell_AP: String.raw`\ell \parallel AP`,
+  inl_AP: String.raw`AP`,
   inl_KM_KQ: String.raw`\overrightarrow{KM} = -\overrightarrow{KQ'}`,
   inl_affine: String.raw`(x, y) \mapsto \left(x, \tfrac{a}{b}y\right)`,
   inl_parabola: String.raw`y^2 = 4x`,

@@ -122,14 +122,12 @@ async function main() {
   };
 
   const targets = [
-    sampleAt("bb_similarity", 0.94),
+    sampleAt("sim_reduction", 0.90),
     sampleAt("bb_vieta", 0.94),
-    sampleAt("bb_projective", 0.94),
+    sampleAt("projective_kill", 0.90),
     sampleAt("affine_and_conics", 0.60),
     sampleAt("synthesis_matrix", 0.94),
-    sampleAt("practice_exercise", 0.50),
     sampleAt("practice_exercise", 0.94),
-    sampleAt("closing_circle", 0.80),
   ];
 
   const { srv, port } = await startServer(ROOT);
@@ -179,7 +177,7 @@ async function main() {
       const ff = spawn("ffmpeg", [
         "-y", "-hide_banner", "-loglevel", "error",
         "-i", path.join(tmpDir, "bb_%02d.png"),
-        "-vf", "scale=960:540,tile=2x4",
+        "-vf", "scale=960:540,tile=2x3",
         outPath,
       ]);
       ff.on("close", (c) => (c === 0 ? res() : rej(new Error(`ffmpeg exited ${c}`))));

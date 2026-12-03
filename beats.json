@@ -5,7 +5,7 @@
   "width": 1920,
   "height": 1080,
   "fps": 30,
-  "duration": 405.394,
+  "duration": 372.756,
   "beats": [
     {
       "id": "hook_discovery",
@@ -97,145 +97,89 @@
       ]
     },
     {
-      "id": "bb_similarity",
-      "act": "ACT II · 03 / BLACKBOARD I",
-      "view": "view-blackboard",
+      "id": "sim_reduction",
+      "act": "ACT II · 03 / SIMILAR TRIANGLES",
+      "view": "view-split",
       "start": 52.236,
-      "end": 102.442,
-      "spoken": "第一步，我们在黑板上用相似三角形完成比例翻译。记交点分别为R和Q撇，把过P的割线写成向量参数式，设P点参数为0，M、R、N的参数分别为tM、tR、tN。在三角形RPA中，因为MK平行于PA，向量MK就等于一减tM除以tR，倍的向量PA。同理在三角形NPA中，向量MQ撇等于一减tM除以tN，倍的向量PA。因此K是MQ撇中点，等价于向量MQ撇等于两倍向量MK。两边消去向量PA再整理，就得到核心目标：tR分之二，等于tM分之一加上tN分之一。",
+      "end": 106.57,
+      "spoken": "看着左边的图形，两组相似三角形直接帮我们完成比例翻译。设过P的割线为X(t)等于P加t倍的d向量，M、R、N对应的参数为tM、tR、tN。在蓝色三角形RKM相似于RAP中，向量MK等于一减tM除以tR，倍的向量PA。同理在金色三角形NMQ撇相似于NPA中，向量MQ撇等于一减tM除以tN，倍的向量PA。因此K是中点等价于向量MQ撇等于两倍向量MK，消去PA并整理，目标瞬间化为tR分之二等于tM分之一加tN分之一。无论M、N前后顺序如何，有向参数都会自动把方向包进去。",
       "subtitles": [
         {
           "start": 52.236,
-          "end": 66.224,
-          "zh": "① 设 R = MN ∩ AB，Q' = AN ∩ ℓ(M∥PA)；② 令割线 X(t) = P + t·d⃗。",
-          "en": "① Define R and Q'; ② Parametrize secant X(t) = P + t·d with t_P = 0."
+          "end": 72.777,
+          "zh": "设割线 X(t) = P + t·d⃗，蓝影 △RKM ∼ △RAP 直接给出 MK⃗ = (1 − tₘ/tᵣ) PA⃗。",
+          "en": "With X(t) = P + t·d, blue △RKM ∼ △RAP gives MK = (1 − tₘ/tᵣ)·PA right beside the figure."
         },
         {
-          "start": 66.224,
-          "end": 76.715,
-          "zh": "③ 由 △RKM ∼ △RAP，得 MK⃗ = (1 − t_M/t_R) PA⃗。",
-          "en": "③ By △RKM ∼ △RAP, vector MK = (1 − t_M/t_R)·PA."
+          "start": 72.777,
+          "end": 87.354,
+          "zh": "同理金影 △NMQ' ∼ △NPA 给出 MQ'⃗ = (1 − tₘ/tₙ) PA⃗。",
+          "en": "Gold △NMQ' ∼ △NPA likewise gives MQ' = (1 − tₘ/tₙ)·PA."
         },
         {
-          "start": 76.715,
-          "end": 87.955,
-          "zh": "④ 同理 △NMQ' ∼ △NPA，得 MQ'⃗ = (1 − t_M/t_N) PA⃗。",
-          "en": "④ Similarly, △NMQ' ∼ △NPA gives MQ' = (1 − t_M/t_N)·PA."
-        },
-        {
-          "start": 87.955,
-          "end": 102.442,
-          "zh": "⑤ K 为中点 ⇔ MQ'⃗ = 2 MK⃗；⑥ 消去 PA⃗，化简得 2/t_R = 1/t_M + 1/t_N。",
-          "en": "⑤ Midpoint ⇔ MQ' = 2·MK; ⑥ Canceling PA yields the harmonic target: 2/t_R = 1/t_M + 1/t_N."
+          "start": 87.354,
+          "end": 106.57,
+          "zh": "K 为中点 ⇔ MQ'⃗ = 2 MK⃗ ⇔ 2/tᵣ = 1/tₘ + 1/tₙ，有向参数自动兼容 M、N 顺序。",
+          "en": "Midpoint ⇔ MQ' = 2·MK ⇔ 2/tᵣ = 1/tₘ + 1/tₙ; signed parameters handle both M, N orders."
         }
       ],
       "sfx": [
         {
-          "time": 53.742,
-          "type": "whoosh",
-          "gain": 0.35
-        },
-        {
-          "time": 60.771,
-          "type": "tick",
-          "gain": 0.3
-        },
-        {
-          "time": 68.804,
-          "type": "tick",
-          "gain": 0.3
-        },
-        {
-          "time": 77.339,
-          "type": "tick",
-          "gain": 0.3
-        },
-        {
-          "time": 85.874,
-          "type": "tick",
-          "gain": 0.3
-        },
-        {
-          "time": 94.911,
-          "type": "chime",
-          "gain": 0.5
-        }
-      ],
-      "bb_index": 1
-    },
-    {
-      "id": "intuition_similarity",
-      "act": "ACT II · 04 / SIMILAR TRIANGLES",
-      "view": "view-split",
-      "start": 102.442,
-      "end": 127.136,
-      "spoken": "回到图形上看，这两组相似三角形就像两把嵌套的比例尺。无论是M靠近P，还是反过来N靠近P，带符号的参数tM、tR、tN都会自动把方向包进去。只要调和平均关系2除以tR等于1除以tM加1除以tN成立，线段MK和KQ就永远严格相等。",
-      "subtitles": [
-        {
-          "start": 102.442,
-          "end": 113.389,
-          "zh": "两组相似三角形 △RKM ∼ △RAP 与 △NMQ' ∼ △NPA 构成嵌套比例尺。",
-          "en": "The two nested similar triangles lock the parallel lengths directly to t_M, t_R, t_N."
-        },
-        {
-          "start": 113.389,
-          "end": 127.136,
-          "zh": "有向参数自动兼容 M、N 前后顺序，只要 2/t_R = 1/t_M + 1/t_N，必有 MK = KQ。",
-          "en": "Signed parameters handle both M, N orders; 2/t_R = 1/t_M + 1/t_N guarantees MK = KQ."
-        }
-      ],
-      "sfx": [
-        {
-          "time": 103.924,
+          "time": 54.953,
           "type": "whoosh",
           "gain": 0.36
         },
         {
-          "time": 113.554,
+          "time": 71.253,
           "type": "pop",
-          "gain": 0.35
+          "gain": 0.34
         },
         {
-          "time": 123.432,
+          "time": 89.183,
+          "type": "tick",
+          "gain": 0.32
+        },
+        {
+          "time": 100.05,
           "type": "chime",
-          "gain": 0.42
+          "gain": 0.48
         }
       ]
     },
     {
       "id": "chord_of_contact",
-      "act": "ACT III · 05 / POLAR & PARAMETRIC SECANT",
+      "act": "ACT III · 04 / POLAR & PARAMETRIC SECANT",
       "view": "view-split",
-      "start": 127.136,
-      "end": 163.494,
+      "start": 106.57,
+      "end": 142.928,
       "spoken": "目标已经明确，现在用高中解析几何一举攻破它。首先，切点A和B分别满足切线方程，由于两条切线都过点P，用同构法立刻写出切点弦AB的方程：x0 x除以a方，加上y0 y除以b方，等于1。接着，把过点P的割线PMN写成标准直线的参数方程：x等于x0加t乘cos西塔，y等于y0加t乘sin西塔。其中参数t，恰好就是割线上的点到P的有向距离。",
       "subtitles": [
         {
-          "start": 127.136,
-          "end": 143.106,
+          "start": 106.57,
+          "end": 122.54,
           "zh": "利用切线同构法（「留一代一」），切点弦 AB 方程为 x₀x/a² + y₀y/b² = 1。",
           "en": "By tangent isomorphism, chord of contact AB is x₀x/a² + y₀y/b² = 1."
         },
         {
-          "start": 143.106,
-          "end": 163.494,
+          "start": 122.54,
+          "end": 142.928,
           "zh": "设割线 PMN 参数方程为 x = x₀ + t cosθ, y = y₀ + t sinθ，t 为到 P 的有向距离。",
           "en": "Write secant PMN as x = x₀ + t cosθ, y = y₀ + t sinθ, where t is signed distance from P."
         }
       ],
       "sfx": [
         {
-          "time": 129.317,
+          "time": 108.751,
           "type": "whoosh",
           "gain": 0.36
         },
         {
-          "time": 144.588,
+          "time": 124.022,
           "type": "pop",
           "gain": 0.36
         },
         {
-          "time": 158.04,
+          "time": 137.474,
           "type": "tick",
           "gain": 0.3
         }
@@ -243,205 +187,194 @@
     },
     {
       "id": "bb_vieta",
-      "act": "ACT III · 06 / BLACKBOARD II",
+      "act": "ACT III · 05 / BLACKBOARD",
       "view": "view-blackboard",
-      "start": 163.494,
-      "end": 219.94,
-      "spoken": "第二步，我们在黑板上完成联立与韦达定理消元。为了看清结构，先记三个常数A0、B0、C0，其中C0就是P点代入椭圆左式减一，显然大于零。把参数方程代入切点弦AB，展开只剩一次项，直接解出tR等于负的B0分之C0。再把参数方程代入椭圆方程，整理成关于t的二次方程：A0 t方加2 B0 t加C0等于0。由韦达定理，两根之和等于负A0分之2 B0，两根之积等于A0分之C0。于是tM分之一加tN分之一，在相除的一瞬间，A0完美约去，结果刚好等于负C0分之2 B0，恰好就是tR分之二！这就严格证明了Q撇与Q重合，A、N、Q三点共线。",
+      "start": 142.928,
+      "end": 200.718,
+      "spoken": "这一步计算量密集，我们在全屏黑板上完成联立与韦达定理消元。为了看清结构，先记三个常数A0、B0、C0，其中C0就是P点代入椭圆左式减一，显然大于零。把参数方程代入切点弦AB，展开只剩一次项，直接解出tR等于负的B0分之C0。再把参数方程代入椭圆方程，整理成关于t的二次方程：A0 t方加2 B0 t加C0等于0。由韦达定理，两根之和等于负A0分之2 B0，两根之积等于A0分之C0。于是tM分之一加tN分之一，在相除的一瞬间，A0完美约去，结果刚好等于负C0分之2 B0，恰好就是tR分之二！这就严格证明了Q撇与Q重合，A、N、Q三点共线。",
       "subtitles": [
         {
-          "start": 163.494,
-          "end": 183.287,
+          "start": 142.928,
+          "end": 164.014,
           "zh": "① 令 A₀ = cos²θ/a² + sin²θ/b²，B₀ = x₀cosθ/a² + y₀sinθ/b²，C₀ = x₀²/a² + y₀²/b² − 1。",
           "en": "① Define constants A₀, B₀, C₀ cleanly from the secant direction and P(x₀, y₀)."
         },
         {
-          "start": 183.287,
-          "end": 192.328,
-          "zh": "② 代入切点弦 AB，直接解出唯一交点参数 t_R = −C₀ / B₀。",
-          "en": "② Substituting into chord AB immediately gives t_R = −C₀ / B₀."
+          "start": 164.014,
+          "end": 173.385,
+          "zh": "② 代入切点弦 AB，直接解出唯一交点参数 tᵣ = −C₀ / B₀。",
+          "en": "② Substituting into chord AB immediately gives tᵣ = −C₀ / B₀."
         },
         {
-          "start": 192.328,
-          "end": 206.989,
-          "zh": "③ 代入椭圆方程得 A₀t² + 2B₀t + C₀ = 0；④ 韦达定理给出 t_M + t_N 与 t_M t_N。",
+          "start": 173.385,
+          "end": 187.702,
+          "zh": "③ 代入椭圆方程得 A₀t² + 2B₀t + C₀ = 0；④ 韦达定理给出 tₘ + tₙ 与 tₘtₙ。",
           "en": "③ Ellipse intersection gives A₀t² + 2B₀t + C₀ = 0; ④ Apply Vieta's formulas."
         },
         {
-          "start": 206.989,
-          "end": 219.94,
-          "zh": "⑤ 相除时 A₀ 完美约去：1/t_M + 1/t_N = −2B₀/C₀；⑥ 恰等于 2/t_R，证毕！",
-          "en": "⑤ A₀ cancels cleanly: 1/t_M + 1/t_N = −2B₀/C₀ = 2/t_R ⇒ A, N, Q collinear!"
+          "start": 187.702,
+          "end": 200.718,
+          "zh": "⑤ 相除时 A₀ 完美约去：1/tₘ + 1/tₙ = −2B₀/C₀；⑥ 恰等于 2/tᵣ，证毕！",
+          "en": "⑤ A₀ cancels cleanly: 1/tₘ + 1/tₙ = −2B₀/C₀ = 2/tᵣ ⇒ A, N, Q collinear!"
         }
       ],
       "sfx": [
         {
-          "time": 165.187,
+          "time": 144.662,
           "type": "whoosh",
           "gain": 0.35
         },
         {
-          "time": 172.525,
+          "time": 152.174,
           "type": "tick",
           "gain": 0.3
         },
         {
-          "time": 181.557,
+          "time": 161.421,
           "type": "tick",
           "gain": 0.3
         },
         {
-          "time": 191.153,
+          "time": 171.245,
           "type": "tick",
           "gain": 0.3
         },
         {
-          "time": 200.748,
+          "time": 181.069,
           "type": "pop",
           "gain": 0.4
         },
         {
-          "time": 211.473,
+          "time": 192.049,
           "type": "chime",
           "gain": 0.6
         }
       ],
-      "bb_index": 2
+      "bb_index": 1
     },
     {
       "id": "pole_polar_harmonic",
-      "act": "ACT IV · 07 / POLE & POLAR",
+      "act": "ACT IV · 06 / POLE & POLAR",
       "view": "view-split",
-      "start": 219.94,
-      "end": 247.25,
+      "start": 200.718,
+      "end": 228.028,
       "spoken": "算完之后回头看：为什么A0会那么巧地被约掉？这不是巧合，而是射影几何中的极点与极线。在二次曲线中，点P叫做极点，切点弦AB正是P对应的极线。刚才证明的 tR分之二 等于 tM分之一 加 tN分之一，换成交比写法，就是P、R调和分割M、N，交比恒等于负1。",
       "subtitles": [
         {
-          "start": 219.94,
-          "end": 231.294,
+          "start": 200.718,
+          "end": 212.468,
           "zh": "A₀ 神秘消去并非巧合：P 是椭圆的极点，切点弦 AB 正是 P 的极线。",
           "en": "The cancellation of A₀ is no accident: P is the Pole and chord AB is its Polar."
         },
         {
-          "start": 231.294,
-          "end": 247.25,
-          "zh": "2/t_R = 1/t_M + 1/t_N 等价于交比 (P, R; M, N) = −1，即调和点列。",
-          "en": "2/t_R = 1/t_M + 1/t_N is literally the Harmonic Range: cross-ratio (P, R; M, N) = −1."
+          "start": 212.468,
+          "end": 228.028,
+          "zh": "2/tᵣ = 1/tₘ + 1/tₙ 等价于交比 (P, R; M, N) = −1，即调和点列。",
+          "en": "2/tᵣ = 1/tₘ + 1/tₙ is literally the Harmonic Range: cross-ratio (P, R; M, N) = −1."
         }
       ],
       "sfx": [
         {
-          "time": 221.305,
+          "time": 202.083,
           "type": "sub_drop",
           "gain": 0.44
         },
         {
-          "time": 233.595,
+          "time": 214.373,
           "type": "pop",
           "gain": 0.36
         },
         {
-          "time": 243.154,
+          "time": 223.931,
           "type": "chime",
           "gain": 0.42
         }
       ]
     },
     {
-      "id": "bb_projective",
-      "act": "ACT IV · 08 / BLACKBOARD III",
-      "view": "view-blackboard",
-      "start": 247.25,
-      "end": 298.824,
-      "spoken": "站在高观点下，这道题的证明只需要三秒钟。第一，极点P与极线AB把割线调和分割，交比等于负1。第二，从切点A把这四个点投影出去，得到一组交比仍为负1的调和线束。第三，过M作平行于AP的截线，它依次交AB于K、交AN于Q撇。第四，因为这条截线平行于AP，所以它与直线AP的交点跑到了无穷远处。第五，交比在射影下保持不变，当第一个点取在无穷远时，交比直接退化成KQ撇除以KM等于负1。第六，这就意味着向量KM等于负的向量KQ撇，K必然是MQ撇的中点，因此NQ直接过A，瞬间秒杀。",
+      "id": "projective_kill",
+      "act": "ACT IV · 07 / HARMONIC PENCIL TO ∞",
+      "view": "view-split",
+      "start": 228.028,
+      "end": 266.186,
+      "spoken": "站在高观点下，盯着左图看，只需要三秒钟就能一眼穿破。从切点A把P、R、M、N四个点投影出去，得到一组交比仍为负1的调和线束。接着看过M平行于AP的绿色截线，因为它平行于AP，所以它与AP的交点就跑到了右方的无穷远点。交比在射影下保持不变，当第一点取在无穷远时，交比直接退化成KQ撇除以KM等于负1，K必然是MQ撇的中点，因此NQ直接过A，瞬间秒杀！",
       "subtitles": [
         {
-          "start": 247.25,
-          "end": 267.475,
-          "zh": "① 极点极线性质：(P, R; M, N) = −1；② 由 A 投影成调和线束 A(P, R; M, N) = −1。",
-          "en": "① Pole-polar gives (P, R; M, N) = −1; ② Project from A to get harmonic pencil."
+          "start": 228.028,
+          "end": 241.481,
+          "zh": "从 A 点作中心投影，得调和线束 A(P, R; M, N) = (AP, AB; AM, AN) = −1。",
+          "en": "Project from A to form the harmonic pencil A(P, R; M, N) = −1 right on the diagram."
         },
         {
-          "start": 267.475,
-          "end": 278.599,
-          "zh": "③ 作平行截线 ℓ ∥ AP；④ ℓ 与 AP 交于无穷远点 ∞。",
-          "en": "③ Cut the pencil with ℓ ∥ AP; ④ Parallel lines ℓ and AP meet at infinity ∞."
+          "start": 241.481,
+          "end": 252.488,
+          "zh": "平行截线 ℓ ∥ AP 与射线 AP 交于无穷远点 ∞，依次交 AB、AN 于 K、Q'。",
+          "en": "Cut the pencil with ℓ ∥ AP: parallel lines meet at ∞, while ℓ hits AB, AN at K, Q'."
         },
         {
-          "start": 278.599,
-          "end": 298.824,
-          "zh": "⑤ 交比退化为 (∞, K; M, Q') = KQ' / KM = −1；⑥ 故 KM⃗ = −KQ'⃗，K 为中点！",
-          "en": "⑤ Cross-ratio collapses to (∞, K; M, Q') = KQ'/KM = −1; ⑥ Hence K bisects MQ'!"
+          "start": 252.488,
+          "end": 266.186,
+          "zh": "交比退化为 (∞, K; M, Q') = KQ'/KM = −1 ⇒ KM⃗ = −KQ'⃗，K 为中点秒杀！",
+          "en": "Cross-ratio collapses to (∞, K; M, Q') = KQ'/KM = −1 ⇒ K bisects MQ' instantly!"
         }
       ],
       "sfx": [
         {
-          "time": 248.797,
+          "time": 229.936,
           "type": "whoosh",
-          "gain": 0.35
+          "gain": 0.36
         },
         {
-          "time": 256.018,
-          "type": "tick",
-          "gain": 0.3
-        },
-        {
-          "time": 264.269,
-          "type": "tick",
-          "gain": 0.3
-        },
-        {
-          "time": 273.037,
+          "time": 242.528,
           "type": "pop",
           "gain": 0.38
         },
         {
-          "time": 282.32,
+          "time": 255.502,
           "type": "tick",
-          "gain": 0.3
+          "gain": 0.32
         },
         {
-          "time": 291.604,
+          "time": 261.607,
           "type": "chime",
-          "gain": 0.6
+          "gain": 0.58
         }
-      ],
-      "bb_index": 3
+      ]
     },
     {
       "id": "affine_and_conics",
-      "act": "ACT IV · 09 / AFFINE & CONIC UNITY",
+      "act": "ACT IV · 08 / AFFINE & CONIC UNITY",
       "view": "view-split",
-      "start": 298.824,
-      "end": 321.118,
+      "start": 266.186,
+      "end": 288.48,
       "spoken": "不仅如此，通过一个仿射伸缩变换，把椭圆沿纵轴拉伸成圆，切线、平行、中点和三点共线全部保持不变。更震撼的是，由于极点极线是所有非退化圆锥曲线的共性，把椭圆换成抛物线或者双曲线，这一整套结论依然一字不差地成立！",
       "subtitles": [
         {
-          "start": 298.824,
-          "end": 309.534,
+          "start": 266.186,
+          "end": 276.896,
           "zh": "仿射伸缩 (x, y) ↦ (x, a/b · y) 将椭圆化为圆，切线、平行、中点与共线全不变。",
           "en": "Affine stretch (x, y) ↦ (x, a/b · y) turns the ellipse into a circle, preserving every condition."
         },
         {
-          "start": 309.534,
-          "end": 321.118,
+          "start": 276.896,
+          "end": 288.48,
           "zh": "极点极线统御一切二次曲线：抛物线 y² = 4x 与双曲线 x²/a² − y²/b² = 1 同样成立！",
           "en": "Pole-polar geometry unifies all conics: identical for parabolas and hyperbolas too!"
         }
       ],
       "sfx": [
         {
-          "time": 299.939,
+          "time": 267.301,
           "type": "whoosh",
           "gain": 0.4
         },
         {
-          "time": 309.525,
+          "time": 276.887,
           "type": "shatter",
           "gain": 0.36
         },
         {
-          "time": 317.105,
+          "time": 284.467,
           "type": "chime",
           "gain": 0.45
         }
@@ -449,38 +382,38 @@
     },
     {
       "id": "synthesis_matrix",
-      "act": "ACT V · 10 / METHOD MATRIX",
+      "act": "ACT V · 09 / METHOD MATRIX",
       "view": "view-synthesis",
-      "start": 321.118,
-      "end": 342.98,
+      "start": 288.48,
+      "end": 310.342,
       "spoken": "我们来对比三种视角：纯设点硬算往往陷入泥潭；高中参数方程加韦达定理，逻辑严密、满分稳拿；而极点极线与调和线束，则让你一眼看穿题目背后的射影骨架。高考实战的黄金法则是：高观点看穿本质，低观点严密落笔。",
       "subtitles": [
         {
-          "start": 321.118,
-          "end": 332.38,
+          "start": 288.48,
+          "end": 299.742,
           "zh": "暴力坐标运算易卡壳；高中参数方程 + 韦达定理是稳拿满分的高考通法。",
           "en": "Brute-force coordinates stall; parametric secant + Vieta is the rock-solid Gaokao proof."
         },
         {
-          "start": 332.38,
-          "end": 342.98,
+          "start": 299.742,
+          "end": 310.342,
           "zh": "极点极线与无穷远交比直击本质——高观点看穿本质，低观点严密落笔。",
           "en": "Pole-polar + point at infinity reveals the core: see with high geometry, write with rigor."
         }
       ],
       "sfx": [
         {
-          "time": 322.211,
+          "time": 289.573,
           "type": "whoosh",
           "gain": 0.36
         },
         {
-          "time": 330.956,
+          "time": 298.318,
           "type": "pop",
           "gain": 0.35
         },
         {
-          "time": 339.482,
+          "time": 306.844,
           "type": "chime",
           "gain": 0.5
         }
@@ -488,44 +421,44 @@
     },
     {
       "id": "practice_exercise",
-      "act": "ACT V · 11 / GAOKAO DRILL",
+      "act": "ACT V · 10 / GAOKAO DRILL",
       "view": "view-exercise",
-      "start": 342.98,
-      "end": 385.914,
+      "start": 310.342,
+      "end": 353.276,
       "spoken": "现在来实战检验一道高考压轴变形题。已知椭圆 x方除以4 加 y方除以3 等于1，外点 P 为 (4, 0)。过 P 作切线 PA、PB 与割线 PMN，再连接 AN 交过 M 且平行于 PA 的直线于 Q。请证明：线段 MQ 的中点 K 恒在一条定直线上。建议暂停三秒思考提示：先求出 P 点的极线方程，再逆用今天的定理。揭晓答案：由极线方程得 AB 就是定直线 x 等于1；因为 NQ 过 A，所以 K 必为 MQ 中点，于是中点 K 恒在定直线 x 等于1 上。",
       "subtitles": [
         {
-          "start": 342.98,
-          "end": 357.942,
+          "start": 310.342,
+          "end": 325.534,
           "zh": "【真题变式】椭圆 x²/4 + y²/3 = 1，P(4,0)，AN 交过 M 平行 PA 的直线于 Q，证 MQ 中点 K 在定直线上。",
           "en": "Drill: On x²/4 + y²/3 = 1 with P(4,0), let Q = AN ∩ ℓ(M∥PA). Prove midpoint K of MQ lies on a fixed line."
         },
         {
-          "start": 357.942,
-          "end": 371.386,
-          "zh": "【思考提示 · 建议暂停】先写出 P(4,0) 的极线 AB，再联系调和线束或 2/t_R = 1/t_M + 1/t_N。",
+          "start": 325.534,
+          "end": 338.524,
+          "zh": "【思考提示 · 建议暂停】先写出 P(4,0) 的极线 AB，再联系调和线束或 2/tᵣ = 1/tₘ + 1/tₙ。",
           "en": "Hint (Pause to derive): Write the polar AB of P(4,0), then apply today's harmonic identity."
         },
         {
-          "start": 371.386,
-          "end": 385.914,
+          "start": 338.524,
+          "end": 353.276,
           "zh": "【答案揭晓】极线 AB 为 x = 1；由 (∞, K; M, Q) = −1 知 K ∈ AB，即 K 恒在定直线 x = 1 上。",
           "en": "Solution: Polar AB is x = 1; by (∞, K; M, Q) = −1, midpoint K always lies on the fixed line x = 1."
         }
       ],
       "sfx": [
         {
-          "time": 345.127,
+          "time": 312.489,
           "type": "whoosh",
           "gain": 0.36
         },
         {
-          "time": 358.866,
+          "time": 326.228,
           "type": "tick",
           "gain": 0.38
         },
         {
-          "time": 370.887,
+          "time": 338.249,
           "type": "chime",
           "gain": 0.58
         }
@@ -533,33 +466,33 @@
     },
     {
       "id": "closing_circle",
-      "act": "ACT V · 12 / FULL CIRCLE",
+      "act": "ACT V · 11 / FULL CIRCLE",
       "view": "view-closing",
-      "start": 385.914,
-      "end": 404.944,
+      "start": 353.276,
+      "end": 372.306,
       "spoken": "回到最初那条不停旋转的割线：M、N、K、Q在屏幕上不断起舞，而背后撑住这一切不动点的，正是极点、极线与无穷远点交织成的几何对称。感谢观看，欢迎把你的椭圆新发现分享在评论区。",
       "subtitles": [
         {
-          "start": 385.914,
-          "end": 395.429,
+          "start": 353.276,
+          "end": 362.791,
           "zh": "旋转的割线背后，是极点、极线与无穷远交比织就的不变结构。",
           "en": "Behind the dancing secant lies the invariant symmetry of pole, polar, and infinity."
         },
         {
-          "start": 395.429,
-          "end": 404.944,
+          "start": 362.791,
+          "end": 372.306,
           "zh": "高观点看穿本质，低观点严密落笔——我们下期几何探索再见。",
           "en": "See the essence from above, prove every step below. Thanks for watching!"
         }
       ],
       "sfx": [
         {
-          "time": 387.056,
+          "time": 354.418,
           "type": "sub_drop",
           "gain": 0.4
         },
         {
-          "time": 400.757,
+          "time": 368.119,
           "type": "chime",
           "gain": 0.52
         }

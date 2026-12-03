@@ -908,20 +908,24 @@
           ],
           footer: `只要证明 ${inl("inl_vec_cond")}，则 ${inl("inl_Qp")} 与 ${inl("inl_Q")} 重合，${inl("inl_NQ")} 必过 ${inl("inl_A")}。`,
         },
-        intuition_similarity: {
-          tag: "STEP 03 · GEOMETRIC INTUITION",
-          title: "两组相似三角形：有向比例的对称性",
+        sim_reduction: {
+          tag: "STEP 02 · SIMILAR TRIANGLES",
+          title: "看图秒翻译：两组相似三角形导出调和等式",
           steps: [
             {
-              label: `蓝影 ${inl("chip_sim1", "cyan")} 与金影 ${inl("chip_sim2")} 共用平行底边方向。`,
-              formula: "sim_ratio_pair",
+              label: `蓝影 ${inl("chip_sim1", "cyan")} 直接给出向量比例（设割线 ${inl("inl_tM_tR_tN", "cyan")}）：`,
+              formula: "sim_step1",
             },
             {
-              label: `参数 ${inl("inl_tM_tR_tN", "cyan")} 带正负号，自动兼容 ${inl("inl_M_N", "cyan")} 任意顺序。`,
-              formula: "harmonic_target",
+              label: `金影 ${inl("chip_sim2")} 共用平行方向，同理给出：`,
+              formula: "sim_step2",
+            },
+            {
+              label: `${inl("inl_K", "emerald")} 为中点 ${inl("inl_vec_cond")}，消去向量并化简：`,
+              formula: "sim_step3",
             },
           ],
-          footer: `几何难题已被压缩为一个纯代数等式：证明 ${inl("inl_harm")}。`,
+          footer: `有向参数自动兼容 ${inl("inl_M_N", "cyan")} 前后顺序，目标彻底化为 ${inl("inl_harm")}。`,
         },
         chord_of_contact: {
           tag: "STEP 04 · GAOKAO ANALYTIC SETUP",
@@ -953,6 +957,25 @@
           ],
           footer: `不论割线如何旋转，交比仪表盘始终死死锁在 ${inl("inl_cr")}！`,
         },
+        projective_kill: {
+          tag: "HIGH PERSPECTIVE · 3-SECOND KILL",
+          title: "调和线束与无穷远截线：盯住左图三秒秒杀",
+          steps: [
+            {
+              label: `由 ${inl("inl_A")} 点作中心投影，得交比不变的调和线束：`,
+              formula: "proj_step1",
+            },
+            {
+              label: `过 ${inl("pt_M", "cyan")} 作平行截线 ${inl("inl_ell_AP", "emerald")}，与射线 ${inl("inl_AP")} 交于右方无穷远点 ${inl("inl_inf", "cyan")}：`,
+              formula: "proj_step2",
+            },
+            {
+              label: `交比退化瞬间锁定中点 ${inl("inl_K", "emerald")}，故 ${inl("inl_NQ")} 必过 ${inl("inl_A")}：`,
+              formula: "proj_step3",
+            },
+          ],
+          footer: `一束射线 + 一条平行线到 ${inl("inl_inf", "cyan")}，零计算直接看穿 ${inl("inl_KM_KQ", "emerald")}！`,
+        },
         affine_and_conics: {
           tag: "HIGH PERSPECTIVE · UNIFICATION",
           title: "仿射伸缩化椭圆为圆 · 二次曲线大一统",
@@ -976,20 +999,7 @@
 
       const BLACKBOARDS = {
         1: {
-          badge: "BLACKBOARD I · 相似比例翻译",
-          title: "几何向量还原：把「中点条件」翻译为调和等式",
-          ref: "chip_harm",
-          rows: [
-            { num: "①", formula: "bb1_1", method: "同一法构造辅助点" },
-            { num: "②", formula: "bb1_2", method: "有向参数化割线" },
-            { num: "③", formula: "bb1_3", method: "△RKM ∼ △RAP 比例" },
-            { num: "④", formula: "bb1_4", method: "△NMQ' ∼ △NPA 比例" },
-            { num: "⑤", formula: "bb1_5", method: "中点 ⇔ 向量二倍" },
-            { num: "⑥", formula: "bb1_6", method: "导出调和核心目标" },
-          ],
-        },
-        2: {
-          badge: "BLACKBOARD II · 高中解析几何严密推导",
+          badge: "BLACKBOARD · 高中解析几何严密推导",
           title: "联立参数方程与韦达定理：A₀ 完美约去",
           ref: "chip_polar",
           rows: [
@@ -999,19 +1009,6 @@
             { num: "④", formula: "bb2_4", method: "韦达定理写和与积" },
             { num: "⑤", formula: "bb2_5", method: "相除瞬间约去 A₀" },
             { num: "⑥", formula: "bb2_6", method: "同一法证毕共线" },
-          ],
-        },
-        3: {
-          badge: "BLACKBOARD III · 射影几何高观点",
-          title: "调和线束与无穷远截线：三秒一眼看穿本质",
-          ref: "chip_inf",
-          rows: [
-            { num: "①", formula: "bb3_1", method: "极点极线调和分割" },
-            { num: "②", formula: "bb3_2", method: "从 A 点作中心投影" },
-            { num: "③", formula: "bb3_3", method: "作平行截线 ℓ ∥ AP" },
-            { num: "④", formula: "bb3_4", method: "平行线交于无穷远" },
-            { num: "⑤", formula: "bb3_5", method: "无穷远交比退化" },
-            { num: "⑥", formula: "bb3_6", method: "中点立现 · 三秒秒杀" },
           ],
         },
       };
@@ -1229,7 +1226,7 @@
             ? `高观点看穿本质，<span class="hl">低观点严密落笔</span>`
             : `切点弦平分平行线，竟锁死<span class="hl">三点共线</span>？`;
           document.getElementById("hero-formula-bar").innerHTML = isClosing
-            ? tex("bb3_6")
+            ? tex("proj_step3")
             : tex("hero_prop");
 
           window.renderGeometryCanvas(
