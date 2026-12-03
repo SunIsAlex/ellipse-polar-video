@@ -1,0 +1,12 @@
+# --- remote-video-render ---
+node_modules/
+*.mp4
+shard_*.mp4
+concat.txt
+audio.wav
+build/tts_cache/
+build/voice.wav
+build/bgm.wav
+build/bgm_raw.wav
+build/qa_*.png
+build/final_check.png

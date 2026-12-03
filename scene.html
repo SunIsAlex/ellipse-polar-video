@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>椭圆切线与平行中点性质 · 极点极线高观点</title>
+  <style>
+    :root {
+      --bg-canvas: #05070c;
+      --bg-elevated: #0b101b;
+      --bg-card: rgba(11, 16, 27, 0.92);
+      --text-primary: #f4efe6;
+      --text-muted: #8e95a5;
+      --accent-primary: #e8b866;
+      --accent-secondary: #7cc8ff;
+      --accent-alert: #e05252;
+      --accent-emerald: #6ee7b7;
+      --border-soft: rgba(124, 200, 255, 0.16);
+      --font-editorial: "Noto Serif SC", "Songti SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+      --font-ui: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Inter, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background: radial-gradient(circle at 50% 42%, #0d1424 0%, #05070c 72%);
+      overflow: hidden;
+    }
+
+    /* Subtle 48px coordinate grid & grain */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(124, 200, 255, 0.038) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(124, 200, 255, 0.038) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .bg-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 48%, rgba(5, 7, 12, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    /* Top HUD (72px horizontal margins, top 27px) */
+    .top-hud {
+      position: absolute;
+      top: 27px;
+      left: 72px;
+      right: 72px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .act-pill {
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 184, 102, 0.36);
+      background: rgba(232, 184, 102, 0.09);
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .series-tag {
+      font-family: var(--font-ui);
+      font-size: 16px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 240px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(142, 149, 165, 0.18);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-secondary), var(--accent-primary));
+      border-radius: 999px;
+    }
+
+    /* Main stage area: top 93px to bottom 168px (height 819px), 72px horizontal margins */
+    .main-stage {
+      position: absolute;
+      top: 93px;
+      left: 72px;
+      right: 72px;
+      bottom: 168px;
+      z-index: 10;
+    }
+
+    .view-panel {
+      position: absolute;
+      inset: 0;
+      display: none;
+    }
+
+    .view-panel.active {
+      display: flex;
+    }
+
+    /* Inline MathJax spans inside Chinese prose */
+    .inl-math {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      color: var(--accent-primary);
+      font-size: 19px;
+    }
+
+    .inl-math.cyan { color: var(--accent-secondary); }
+    .inl-math.emerald { color: var(--accent-emerald); }
+    .inl-math.crimson { color: var(--accent-alert); }
+    .inl-math.ivory { color: var(--text-primary); }
+
+    .inl-math svg {
+      max-height: 2.1em;
+      width: auto;
+      display: block;
+    }
+
+    /* ============ VIEW 1: HERO / CLOSING ============ */
+    .view-hero {
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0 6px;
+    }
+
+    .hero-header {
+      text-align: center;
+      max-width: 1480px;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.2em;
+      color: var(--accent-secondary);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: var(--font-editorial);
+      font-size: 50px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .hero-title .hl {
+      color: var(--accent-primary);
+    }
+
+    .hero-canvas-wrap {
+      position: relative;
+      width: 1080px;
+      height: 480px;
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      background: rgba(11, 16, 27, 0.85);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .hero-canvas-wrap canvas {
+      width: 1080px;
+      height: 480px;
+      display: block;
+    }
+
+    .hero-formula-bar {
+      padding: 14px 36px;
+      border-radius: 14px;
+      border: 1px solid rgba(232, 184, 102, 0.35);
+      background: rgba(11, 16, 27, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 76px;
+    }
+
+    .hero-formula-bar svg {
+      max-height: 44px;
+      width: auto;
+    }
+
+    /* ============ VIEW 2: SPLIT SCREEN ============ */
+    .view-split {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 42px;
+    }
+
+    .canvas-pane {
+      position: relative;
+      width: 912px;
+      height: 744px;
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .split-canvas {
+      width: 912px;
+      height: 744px;
+      display: block;
+    }
+
+    .canvas-tex-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .ov-item {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .ov-label {
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: rgba(5, 7, 12, 0.78);
+      border: 1px solid rgba(244, 239, 230, 0.1);
+    }
+
+    .ov-item svg {
+      max-height: 42px;
+      width: auto;
+      display: block;
+    }
+
+    .ov-badge-bar {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .ov-badge {
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: rgba(5, 7, 12, 0.86);
+      border: 1px solid;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .ov-badge svg {
+      max-height: 36px;
+      width: auto;
+    }
+
+    .ov-chip-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .ov-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(5, 7, 12, 0.86);
+      border: 1px solid;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .ov-chip svg {
+      max-height: 30px;
+      width: auto;
+    }
+
+    .card-pane {
+      width: 822px;
+      height: 744px;
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      padding: 34px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-head {
+      border-bottom: 1px solid rgba(142, 149, 165, 0.16);
+      padding-bottom: 18px;
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      color: var(--accent-secondary);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-family: var(--font-editorial);
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .card-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 18px 0;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .step-box {
+      padding: 16px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(142, 149, 165, 0.18);
+      background: rgba(5, 7, 12, 0.56);
+      opacity: 0.25;
+    }
+
+    .step-box.visible {
+      opacity: 1;
+    }
+
+    .step-box.active {
+      opacity: 1;
+      border-color: rgba(232, 184, 102, 0.55);
+      background: rgba(232, 184, 102, 0.08);
+      box-shadow: 0 0 24px rgba(232, 184, 102, 0.08);
+    }
+
+    .step-label {
+      font-size: 20px;
+      color: var(--text-primary);
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    .step-formula {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .step-formula svg {
+      max-height: 58px;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .card-footer-note {
+      padding: 14px 18px;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent-primary);
+      background: rgba(232, 184, 102, 0.07);
+      font-size: 19px;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    /* ============ VIEW 3: FULL-SCREEN 6-ROW BLACKBOARD ============ */
+    .view-blackboard {
+      flex-direction: column;
+      justify-content: space-between;
+      width: 1776px;
+      height: 792px;
+      margin: auto;
+      border-radius: 20px;
+      border: 1px solid rgba(232, 184, 102, 0.28);
+      background: linear-gradient(180deg, rgba(11, 16, 27, 0.96) 0%, rgba(7, 10, 18, 0.98) 100%);
+      padding: 24px 36px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+    }
+
+    .bb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(142, 149, 165, 0.18);
+    }
+
+    .bb-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .bb-badge {
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: rgba(232, 184, 102, 0.15);
+      border: 1px solid rgba(232, 184, 102, 0.45);
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: 0.1em;
+    }
+
+    .bb-title {
+      font-family: var(--font-editorial);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .bb-ref-pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(124, 200, 255, 0.35);
+      background: rgba(124, 200, 255, 0.08);
+      color: var(--accent-secondary);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .bb-ref-pill svg {
+      max-height: 34px;
+      width: auto;
+    }
+
+    .bb-rows {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 1;
+      padding-top: 14px;
+    }
+
+    .bb-row {
+      display: grid;
+      grid-template-columns: 52px 1fr 270px;
+      align-items: center;
+      gap: 20px;
+      height: 104px;
+      padding: 8px 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(142, 149, 165, 0.14);
+      background: rgba(5, 7, 12, 0.55);
+      opacity: 0.12;
+    }
+
+    .bb-row.revealed {
+      opacity: 0.88;
+    }
+
+    .bb-row.active {
+      opacity: 1;
+      border-color: rgba(232, 184, 102, 0.72);
+      background: rgba(232, 184, 102, 0.09);
+      box-shadow: 0 0 28px rgba(232, 184, 102, 0.12);
+    }
+
+    .bb-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(142, 149, 165, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .bb-row.active .bb-num {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary);
+      color: #05070c;
+      box-shadow: 0 0 16px rgba(232, 184, 102, 0.55);
+    }
+
+    .bb-row.revealed:not(.active) .bb-num {
+      border-color: rgba(124, 200, 255, 0.45);
+      color: var(--accent-secondary);
+    }
+
+    .bb-math {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .bb-math svg {
+      max-height: 70px;
+      max-width: 100%;
+      width: auto;
+    }
+
+    .bb-method {
+      justify-self: end;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(124, 200, 255, 0.28);
+      background: rgba(124, 200, 255, 0.08);
+      color: var(--accent-secondary);
+      font-size: 17px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .bb-row.active .bb-method {
+      border-color: rgba(232, 184, 102, 0.5);
+      background: rgba(232, 184, 102, 0.14);
+      color: var(--accent-primary);
+    }
+
+    /* ============ VIEW 4: SYNTHESIS MATRIX ============ */
+    .view-synthesis {
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+
+    .syn-header {
+      text-align: center;
+    }
+
+    .syn-title {
+      font-family: var(--font-editorial);
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .syn-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      height: 556px;
+    }
+
+    .syn-card {
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      padding: 28px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0.35;
+    }
+
+    .syn-card.lit {
+      opacity: 1;
+    }
+
+    .syn-card.highlight {
+      border-color: rgba(232, 184, 102, 0.52);
+      box-shadow: 0 0 36px rgba(232, 184, 102, 0.1);
+    }
+
+    .syn-tier {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .syn-name {
+      font-family: var(--font-editorial);
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .syn-formula {
+      padding: 18px 14px;
+      border-radius: 12px;
+      background: rgba(5, 7, 12, 0.65);
+      border: 1px solid rgba(142, 149, 165, 0.16);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 92px;
+    }
+
+    .syn-formula svg {
+      max-height: 52px;
+      max-width: 100%;
+      width: auto;
+    }
+
+    .syn-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 19px;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .syn-verdict {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .syn-banner {
+      padding: 18px 34px;
+      border-radius: 16px;
+      border: 1px solid rgba(232, 184, 102, 0.45);
+      background: rgba(232, 184, 102, 0.1);
+      text-align: center;
+      font-family: var(--font-editorial);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      letter-spacing: 0.06em;
+    }
+
+    /* ============ VIEW 5: PRACTICE EXERCISE ============ */
+    .ex-phase-box {
+      padding: 18px 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(142, 149, 165, 0.2);
+      background: rgba(5, 7, 12, 0.58);
+      display: none;
+    }
+
+    .ex-phase-box.show {
+      display: block;
+    }
+
+    .ex-hint-box {
+      border-color: rgba(232, 184, 102, 0.55);
+      background: rgba(232, 184, 102, 0.08);
+    }
+
+    .ex-ans-box {
+      border-color: rgba(110, 231, 183, 0.62);
+      background: rgba(110, 231, 183, 0.09);
+    }
+
+    .ex-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .ex-pill.amber {
+      background: rgba(232, 184, 102, 0.2);
+      color: var(--accent-primary);
+    }
+
+    .ex-pill.emerald {
+      background: rgba(110, 231, 183, 0.2);
+      color: var(--accent-emerald);
+    }
+
+    .ex-svg-row {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .ex-svg-row svg {
+      max-height: 54px;
+      max-width: 100%;
+      width: auto;
+    }
+
+    /* ============ BOTTOM BILINGUAL SUBTITLE SAFE ZONE ============ */
+    .subtitle-zone {
+      position: absolute;
+      bottom: 24px;
+      left: 96px;
+      right: 96px;
+      height: 123px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    .sub-pill {
+      padding: 12px 32px;
+      border-radius: 14px;
+      background: rgba(5, 7, 12, 0.84);
+      border: 1px solid rgba(142, 149, 165, 0.16);
+      max-width: 1620px;
+    }
+
+    .sub-zh {
+      font-family: var(--font-ui);
+      font-size: 31px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.32;
+    }
+
+    .sub-en {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 19px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.25;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+    <div class="bg-vignette"></div>
+
+    <!-- Top HUD -->
+    <div class="top-hud">
+      <div class="hud-left">
+        <span class="act-pill" id="hud-act">ACT I · 01</span>
+        <span class="series-tag">椭圆切线与平行中点 · 极点极线高观点</span>
+      </div>
+      <div class="hud-right">
+        <div class="progress-track"><div class="progress-fill" id="hud-progress"></div></div>
+        <span id="hud-time">00:00 / 04:00</span>
+      </div>
+    </div>
+
+    <!-- Main Stage -->
+    <div class="main-stage">
+      <!-- VIEW: HERO & CLOSING -->
+      <div class="view-panel view-hero" id="view-hero">
+        <div class="hero-header">
+          <div class="hero-kicker" id="hero-kicker">ELLIPSE INVARIANT DISCOVERY</div>
+          <div class="hero-title" id="hero-title">
+            切点弦平分平行线，竟锁死<span class="hl">三点共线</span>？
+          </div>
+        </div>
+        <div class="hero-canvas-wrap">
+          <canvas id="canvas-hero"></canvas>
+          <div class="canvas-tex-overlay" id="overlay-hero"></div>
+        </div>
+        <div class="hero-formula-bar" id="hero-formula-bar"></div>
+      </div>
+
+      <!-- VIEW: SPLIT SCREEN (Beats 2, 4, 5, 7, 9) -->
+      <div class="view-panel view-split" id="view-split">
+        <div class="canvas-pane">
+          <canvas class="split-canvas" id="canvas-split"></canvas>
+          <div class="canvas-tex-overlay" id="overlay-split"></div>
+        </div>
+        <div class="card-pane" id="split-card"></div>
+      </div>
+
+      <!-- VIEW: FULL-SCREEN 6-ROW BLACKBOARD (Beats 3, 6, 8) -->
+      <div class="view-panel view-blackboard" id="view-blackboard">
+        <div class="bb-header">
+          <div class="bb-title-group">
+            <span class="bb-badge" id="bb-badge">BLACKBOARD I</span>
+            <span class="bb-title" id="bb-title">推导黑板</span>
+          </div>
+          <div class="bb-ref-pill" id="bb-ref-pill"></div>
+        </div>
+        <div class="bb-rows" id="bb-rows"></div>
+      </div>
+
+      <!-- VIEW: SYNTHESIS MATRIX (Beat 10) -->
+      <div class="view-panel view-synthesis" id="view-synthesis">
+        <div class="syn-header">
+          <div class="syn-title">三重视角对比：从暴力运算到射影本质</div>
+        </div>
+        <div class="syn-cols" id="syn-cols"></div>
+        <div class="syn-banner">高观点看穿本质，低观点严密落笔</div>
+      </div>
+
+      <!-- VIEW: PRACTICE EXERCISE (Beat 11) -->
+      <div class="view-panel view-split" id="view-exercise">
+        <div class="canvas-pane">
+          <canvas class="split-canvas" id="canvas-exercise"></canvas>
+          <div class="canvas-tex-overlay" id="overlay-exercise"></div>
+        </div>
+        <div class="card-pane" id="exercise-card"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Bilingual Subtitle Safe Zone -->
+    <div class="subtitle-zone">
+      <div class="sub-pill">
+        <div class="sub-zh" id="sub-zh"></div>
+        <div class="sub-en" id="sub-en"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./beats_data.js"></script>
+  <script src="./latex_svgs.js"></script>
+  <script src="./geometry_visuals.js"></script>
+  <script>
+    (function () {
+      const DATA = window.__BEATS_DATA__;
+      const LATEX = window.__LATEX_SVGS__ || {};
+      const DIAG = window.__DIAG_SVGS__ || {};
+
+      function tex(k) { return LATEX[k] || ""; }
+      function inl(k, cls = "") {
+        return `<span class="inl-math ${cls}">${DIAG[k] || ""}</span>`;
+      }
+
+      function fmtSec(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+      }
+
+      // Static HTML builders for split cards & blackboards
+      const SPLIT_CARDS = {
+        problem_setup: {
+          tag: "STEP 01 · REVERSE TRANSLATION",
+          title: "避开坐标爆炸：用「同一法」倒推等价目标",
+          steps: [
+            {
+              label: `已知椭圆 ${inl("inl_E", "ivory")}，外点 ${inl("inl_P")}，切线 ${inl("inl_PA_PB")}，割线 ${inl("inl_PMN")}。`,
+              formula: "ellipse_std",
+            },
+            {
+              label: `直接求 ${inl("inl_M_N", "cyan")}、${inl("inl_Q")} 坐标再验证 ${inl("inl_ANQ")} 共线，计算量巨大。`,
+              formula: "",
+            },
+            {
+              label: `改设 ${inl("inl_R_def", "crimson")}，再令 ${inl("inl_Qp_def")}，反证 ${inl("inl_K", "emerald")} 为 ${inl("inl_MQ", "emerald")} 中点！`,
+              formula: "reverse_goal",
+            },
+          ],
+          footer: `只要证明 ${inl("inl_vec_cond")}，则 ${inl("inl_Qp")} 与 ${inl("inl_Q")} 重合，${inl("inl_NQ")} 必过 ${inl("inl_A")}。`,
+        },
+        intuition_similarity: {
+          tag: "STEP 03 · GEOMETRIC INTUITION",
+          title: "两组相似三角形：有向比例的对称性",
+          steps: [
+            {
+              label: `蓝影 ${inl("chip_sim1", "cyan")} 与金影 ${inl("chip_sim2")} 共用平行底边方向。`,
+              formula: "sim_ratio_pair",
+            },
+            {
+              label: `参数 ${inl("inl_tM_tR_tN", "cyan")} 带正负号，自动兼容 ${inl("inl_M_N", "cyan")} 任意顺序。`,
+              formula: "harmonic_target",
+            },
+          ],
+          footer: `几何难题已被压缩为一个纯代数等式：证明 ${inl("inl_harm")}。`,
+        },
+        chord_of_contact: {
+          tag: "STEP 04 · GAOKAO ANALYTIC SETUP",
+          title: "切点弦同构与直线的参数方程",
+          steps: [
+            {
+              label: `由切线方程「留一代一」，两点同构直接写出切点弦 ${inl("inl_AB")}：`,
+              formula: "polar_isomorphism",
+            },
+            {
+              label: `以 ${inl("inl_P")} 为起点建立割线参数方程，${inl("inl_tM_tR_tN", "cyan")} 即为到 ${inl("inl_P")} 的有向距离：`,
+              formula: "secant_param",
+            },
+          ],
+          footer: `参数方程最大的威力：不用求点坐标，直接对距离参数 ${inl("inl_tM_tR_tN", "cyan")} 用韦达定理！`,
+        },
+        pole_polar_harmonic: {
+          tag: "HIGH PERSPECTIVE · POLE & POLAR",
+          title: "为什么 A₀ 会约去？极点、极线与调和点列",
+          steps: [
+            {
+              label: `在射影几何中，${inl("inl_P")} 称为椭圆的「极点」，切点弦 ${inl("inl_AB", "cyan")} 即为「极线」。`,
+              formula: "polar_eq",
+            },
+            {
+              label: `我们刚算出的 ${inl("inl_harm")}，写成四点交比正是恒定不变的 ${inl("inl_cr")}：`,
+              formula: "cross_ratio_def",
+            },
+          ],
+          footer: `不论割线如何旋转，交比仪表盘始终死死锁在 ${inl("inl_cr")}！`,
+        },
+        affine_and_conics: {
+          tag: "HIGH PERSPECTIVE · UNIFICATION",
+          title: "仿射伸缩化椭圆为圆 · 二次曲线大一统",
+          steps: [
+            {
+              label: `仿射变换 ${inl("inl_affine", "cyan")} 将椭圆变为圆，切线、平行、中点与共线全不变：`,
+              formula: "affine_map",
+            },
+            {
+              label: `极点极线统御所有圆锥曲线：抛物线 ${inl("inl_parabola")} 同样成立：`,
+              formula: "conic_parabola",
+            },
+            {
+              label: `双曲线 ${inl("inl_hyperbola")}（即便割线横跨左右两支）依然精确成立！`,
+              formula: "conic_hyperbola",
+            },
+          ],
+          footer: `圆、椭圆、抛物线、双曲线，在极点极线眼中完全是同一个定理！`,
+        },
+      };
+
+      const BLACKBOARDS = {
+        1: {
+          badge: "BLACKBOARD I · 相似比例翻译",
+          title: "几何向量还原：把「中点条件」翻译为调和等式",
+          ref: "chip_harm",
+          rows: [
+            { num: "①", formula: "bb1_1", method: "同一法构造辅助点" },
+            { num: "②", formula: "bb1_2", method: "有向参数化割线" },
+            { num: "③", formula: "bb1_3", method: "△RKM ∼ △RAP 比例" },
+            { num: "④", formula: "bb1_4", method: "△NMQ' ∼ △NPA 比例" },
+            { num: "⑤", formula: "bb1_5", method: "中点 ⇔ 向量二倍" },
+            { num: "⑥", formula: "bb1_6", method: "导出调和核心目标" },
+          ],
+        },
+        2: {
+          badge: "BLACKBOARD II · 高中解析几何严密推导",
+          title: "联立参数方程与韦达定理：A₀ 完美约去",
+          ref: "chip_polar",
+          rows: [
+            { num: "①", formula: "bb2_1", method: "记三个方向常数" },
+            { num: "②", formula: "bb2_2", method: "割线与切点弦求交" },
+            { num: "③", formula: "bb2_3", method: "参数方程代入椭圆" },
+            { num: "④", formula: "bb2_4", method: "韦达定理写和与积" },
+            { num: "⑤", formula: "bb2_5", method: "相除瞬间约去 A₀" },
+            { num: "⑥", formula: "bb2_6", method: "同一法证毕共线" },
+          ],
+        },
+        3: {
+          badge: "BLACKBOARD III · 射影几何高观点",
+          title: "调和线束与无穷远截线：三秒一眼看穿本质",
+          ref: "chip_inf",
+          rows: [
+            { num: "①", formula: "bb3_1", method: "极点极线调和分割" },
+            { num: "②", formula: "bb3_2", method: "从 A 点作中心投影" },
+            { num: "③", formula: "bb3_3", method: "作平行截线 ℓ ∥ AP" },
+            { num: "④", formula: "bb3_4", method: "平行线交于无穷远" },
+            { num: "⑤", formula: "bb3_5", method: "无穷远交比退化" },
+            { num: "⑥", formula: "bb3_6", method: "中点立现 · 三秒秒杀" },
+          ],
+        },
+      };
+
+      function buildBlackboardHTML(bbIdx) {
+        const spec = BLACKBOARDS[bbIdx];
+        document.getElementById("bb-badge").textContent = spec.badge;
+        document.getElementById("bb-title").textContent = spec.title;
+        document.getElementById("bb-ref-pill").innerHTML = DIAG[spec.ref] || "";
+        const rowsEl = document.getElementById("bb-rows");
+        rowsEl.innerHTML = spec.rows
+          .map(
+            (r, idx) => `
+            <div class="bb-row" data-row="${idx}">
+              <div class="bb-num">${r.num}</div>
+              <div class="bb-math">${tex(r.formula)}</div>
+              <div class="bb-method">${r.method}</div>
+            </div>`
+          )
+          .join("");
+      }
+
+      function buildSynthesisHTML(localP) {
+        const cards = [
+          {
+            tier: "TIER 1 · BRUTE FORCE",
+            tierColor: "var(--accent-alert)",
+            name: "暴力设点硬算",
+            formula: "syn_brute",
+            points: [
+              "设斜率联立椭圆求 M、N 坐标",
+              "求两切点 A、B 后再联立求 K、Q",
+              "韦达繁杂、极易算错、考场易超时",
+            ],
+            verdict: "计算量极大 · 不推荐",
+            verdictBg: "rgba(224, 82, 82, 0.16)",
+            verdictColor: "var(--accent-alert)",
+            litAt: 0.05,
+            highlight: false,
+          },
+          {
+            tier: "TIER 2 · GAOKAO STANDARD",
+            tierColor: "var(--accent-secondary)",
+            name: "参数方程 + 韦达（通法）",
+            formula: "syn_elem",
+            points: [
+              "同构法 10 秒写出切点弦 AB",
+              "有向参数 t 自动消去 A₀，仅 4 行计算",
+              "100% 符合高中课标，满分规范解答",
+            ],
+            verdict: "逻辑严密 · 考场满分落笔",
+            verdictBg: "rgba(124, 200, 255, 0.16)",
+            verdictColor: "var(--accent-secondary)",
+            litAt: 0.30,
+            highlight: false,
+          },
+          {
+            tier: "TIER 3 · HIGH PERSPECTIVE",
+            tierColor: "var(--accent-primary)",
+            name: "极点极线 + 调和线束",
+            formula: "syn_proj",
+            points: [
+              "极点极线 ⇒ 调和点列 (P, R; M, N) = -1",
+              "作 ℓ ∥ AP 交于无穷远点 ∞",
+              "看穿椭圆/抛物线/双曲线统一本质",
+            ],
+            verdict: "三秒洞察本质 · 降维打击",
+            verdictBg: "rgba(232, 184, 102, 0.18)",
+            verdictColor: "var(--accent-primary)",
+            litAt: 0.58,
+            highlight: true,
+          },
+        ];
+        document.getElementById("syn-cols").innerHTML = cards
+          .map((c) => {
+            const lit = localP >= c.litAt ? "lit" : "";
+            const hl = c.highlight && localP >= c.litAt ? "highlight" : "";
+            return `
+            <div class="syn-card ${lit} ${hl}">
+              <div>
+                <div class="syn-tier" style="color:${c.tierColor}">${c.tier}</div>
+                <div class="syn-name">${c.name}</div>
+                <div class="syn-formula">${tex(c.formula)}</div>
+              </div>
+              <ul class="syn-points">
+                ${c.points.map((p) => `<li>• ${p}</li>`).join("")}
+              </ul>
+              <div class="syn-verdict" style="background:${c.verdictBg};color:${c.verdictColor}">${c.verdict}</div>
+            </div>`;
+          })
+          .join("");
+      }
+
+      function renderSplitCard(cardId, localP) {
+        const spec = SPLIT_CARDS[cardId];
+        if (!spec) return;
+        const container = document.getElementById("split-card");
+        const n = spec.steps.length;
+        const activeIdx = Math.min(n - 1, Math.floor(localP * n));
+        container.innerHTML = `
+          <div>
+            <div class="card-head">
+              <div class="card-tag">${spec.tag}</div>
+              <div class="card-title">${spec.title}</div>
+            </div>
+            <div class="card-steps">
+              ${spec.steps
+                .map((st, idx) => {
+                  const cls = idx === activeIdx ? "active" : idx < activeIdx ? "visible" : "";
+                  return `
+                  <div class="step-box ${cls}">
+                    <div class="step-label">${st.label}</div>
+                    ${st.formula ? `<div class="step-formula">${tex(st.formula)}</div>` : ""}
+                  </div>`;
+                })
+                .join("")}
+            </div>
+          </div>
+          <div class="card-footer-note">${spec.footer}</div>
+        `;
+      }
+
+      function renderExerciseCard(localP) {
+        const showHint = localP >= 0.36;
+        const showAns = localP >= 0.65;
+        const el = document.getElementById("exercise-card");
+        el.innerHTML = `
+          <div>
+            <div class="card-head">
+              <div class="card-tag">GAOKAO DRILL · TIMED CHALLENGE</div>
+              <div class="card-title">高考压轴变形：证明中点在定直线上</div>
+            </div>
+            <div class="card-steps">
+              <div class="step-box active">
+                <div class="step-label">
+                  已知椭圆 ${inl("inl_ex_E", "ivory")}，外点 ${inl("inl_ex_P")}，过 ${inl("pt_P")} 作切线 ${inl("inl_PA_PB")} 与割线 ${inl("inl_PMN")}；连 ${inl("pt_A")}${inl("pt_N")} 交过 ${inl("pt_M", "cyan")} 平行 ${inl("pt_P")}${inl("pt_A")} 的直线于 ${inl("inl_Q")}。<strong>求证：${inl("inl_MQ", "emerald")} 中点 ${inl("inl_K", "emerald")} 恒在定直线上。</strong>
+                </div>
+                <div class="step-formula">${tex("ex_ellipse")}</div>
+              </div>
+
+              <div class="ex-phase-box ex-hint-box ${showHint && !showAns ? "show" : ""}">
+                <span class="ex-pill amber">思考提示 · 建议暂停自行推导</span>
+                <div class="step-label">先用同构法写出 ${inl("inl_ex_P")} 的切点弦方程，再逆用本节调和线束或 ${inl("inl_harm")}。</div>
+                <div class="ex-svg-row">${tex("ex_hint")}</div>
+              </div>
+
+              <div class="ex-phase-box ex-ans-box ${showAns ? "show" : ""}">
+                <span class="ex-pill emerald">答案揭晓 · 极线锁定定直线</span>
+                <div class="ex-svg-row">${tex("ex_ans1")}</div>
+                <div class="ex-svg-row">${tex("ex_ans2")}</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer-note">
+            逆向命题同样成立：若已知 ${inl("inl_ANQ")} 共线，则中点 ${inl("inl_K", "emerald")} 必落回极线 ${inl("inl_ex_x1", "emerald")}。
+          </div>
+        `;
+      }
+
+      let lastRenderedBB = -1;
+
+      window.__VIDEO_META__ = {
+        width: DATA.width,
+        height: DATA.height,
+        fps: DATA.fps,
+        duration: DATA.duration,
+      };
+
+      window.__seekTo = function (timeSec) {
+        const t = Math.max(0, Math.min(DATA.duration, timeSec));
+        const beats = DATA.beats;
+        let beat = beats[beats.length - 1];
+        for (let i = 0; i < beats.length; i++) {
+          if (t >= beats[i].start && t < beats[i].end) {
+            beat = beats[i];
+            break;
+          }
+          if (t < beats[0].start) {
+            beat = beats[0];
+            break;
+          }
+        }
+
+        const span = Math.max(1e-6, beat.end - beat.start);
+        const localP = Math.max(0, Math.min(1, (t - beat.start) / span));
+
+        // Top HUD
+        document.getElementById("hud-act").textContent = beat.act;
+        document.getElementById("hud-progress").style.width = `${((t / DATA.duration) * 100).toFixed(2)}%`;
+        document.getElementById("hud-time").textContent = `${fmtSec(t)} / ${fmtSec(DATA.duration)}`;
+
+        // Subtitle lookup
+        let sub = beat.subtitles[beat.subtitles.length - 1];
+        for (const s of beat.subtitles) {
+          if (t >= s.start && t <= s.end) {
+            sub = s;
+            break;
+          }
+        }
+        document.getElementById("sub-zh").textContent = sub ? sub.zh : "";
+        document.getElementById("sub-en").textContent = sub ? sub.en : "";
+
+        // Switch active view
+        const panels = document.querySelectorAll(".view-panel");
+        panels.forEach((p) => p.classList.remove("active"));
+
+        if (beat.view === "view-hero" || beat.view === "view-closing") {
+          const v = document.getElementById("view-hero");
+          v.classList.add("active");
+          const isClosing = beat.view === "view-closing";
+          document.getElementById("hero-kicker").textContent = isClosing
+            ? "FULL CIRCLE · INVARIANT SYMMETRY"
+            : "ELLIPSE INVARIANT DISCOVERY";
+          document.getElementById("hero-title").innerHTML = isClosing
+            ? `高观点看穿本质，<span class="hl">低观点严密落笔</span>`
+            : `切点弦平分平行线，竟锁死<span class="hl">三点共线</span>？`;
+          document.getElementById("hero-formula-bar").innerHTML = isClosing
+            ? tex("bb3_6")
+            : tex("hero_prop");
+
+          window.renderGeometryCanvas(
+            document.getElementById("canvas-hero"),
+            document.getElementById("overlay-hero"),
+            isClosing ? "closing" : "hero",
+            localP,
+            t
+          );
+        } else if (beat.view === "view-split") {
+          document.getElementById("view-split").classList.add("active");
+          renderSplitCard(beat.id, localP);
+          window.renderGeometryCanvas(
+            document.getElementById("canvas-split"),
+            document.getElementById("overlay-split"),
+            beat.id,
+            localP,
+            t
+          );
+        } else if (beat.view === "view-blackboard") {
+          document.getElementById("view-blackboard").classList.add("active");
+          const bbIdx = beat.bb_index || 1;
+          if (lastRenderedBB !== bbIdx) {
+            buildBlackboardHTML(bbIdx);
+            lastRenderedBB = bbIdx;
+          }
+          const rows = document.querySelectorAll("#bb-rows .bb-row");
+          // Progressive 6-row reveal spanning 0.0 -> 0.88 so >= 0.88 shows all 6 rows
+          const activeRow = Math.min(5, Math.floor((localP / 0.90) * 6));
+          rows.forEach((el, idx) => {
+            el.classList.remove("revealed", "active");
+            if (idx < activeRow) el.classList.add("revealed");
+            else if (idx === activeRow) el.classList.add("active");
+          });
+        } else if (beat.view === "view-synthesis") {
+          document.getElementById("view-synthesis").classList.add("active");
+          buildSynthesisHTML(localP);
+        } else if (beat.view === "view-exercise") {
+          document.getElementById("view-exercise").classList.add("active");
+          renderExerciseCard(localP);
+          window.renderGeometryCanvas(
+            document.getElementById("canvas-exercise"),
+            document.getElementById("overlay-exercise"),
+            "practice_exercise",
+            localP,
+            t
+          );
+        }
+      };
+
+      // Initial frame on load
+      window.__seekTo(0);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+name: Remote Video Render (1080p Cloud Matrix)
+
+on:
+  workflow_dispatch:
+    inputs:
+      scene_file:
+        description: "Entry HTML file (deterministic __VIDEO_META__ + __seekTo contract)"
+        required: true
+        default: "scene.html"
+        type: string
+      audio_file:
+        description: "Audio file to mux into final MP4 (leave default if build_audio=true)"
+        required: false
+        default: "audio.wav"
+        type: string
+      output_name:
+        description: "Output MP4 filename"
+        required: true
+        default: "final.mp4"
+        type: string
+      shards:
+        description: "Number of parallel GitHub Actions runner shards"
+        required: true
+        default: "4"
+        type: choice
+        options:
+          - "1"
+          - "2"
+          - "4"
+          - "6"
+          - "8"
+      workers:
+        description: "Headless Chrome workers per runner"
+        required: true
+        default: "4"
+        type: string
+      crf:
+        description: "x264 CRF quality (lower = higher quality)"
+        required: true
+        default: "18"
+        type: string
+      preset:
+        description: "x264 encode preset"
+        required: true
+        default: "fast"
+        type: choice
+        options:
+          - "ultrafast"
+          - "fast"
+          - "medium"
+      build_audio:
+        description: "Run build_latex_svgs.mjs + generate_audio.py + mix_audio.py in CI"
+        required: false
+        default: false
+        type: boolean
+      custom_render_cmd:
+        description: "Optional single-runner custom build command (e.g. python3 build.py)"
+        required: false
+        default: ""
+        type: string
+      publish_release:
+        description: "Attach final MP4 to a GitHub Release tag"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.calc.outputs.matrix }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compute shard matrix
+        id: calc
+        run: |
+          MATRIX=$(node -e 'const n = Math.max(1, Number(process.argv[1] || 4)); console.log(JSON.stringify(Array.from({length: n}, (_, i) => i)));' "${{ inputs.shards }}")
+          echo "matrix=${MATRIX}" >> "$GITHUB_OUTPUT"
+          echo "Shard matrix: ${MATRIX}"
+
+      - name: Setup Node.js 22
+        if: inputs.custom_render_cmd == ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python 3.12 & TTS cache
+        if: inputs.custom_render_cmd == '' && inputs.build_audio
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache edge-tts clips
+        if: inputs.custom_render_cmd == '' && inputs.build_audio
+        uses: actions/cache@v4
+        with:
+          path: build/tts_cache
+          key: tts-${{ hashFiles('scripts/generate_audio.py', 'beats.json') }}
+          restore-keys: tts-
+
+      - name: Install CJK fonts and FFmpeg
+        if: inputs.custom_render_cmd == ''
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk ffmpeg
+          fc-cache -fv
+
+      - name: Build formulas & audio (if build_audio=true)
+        if: inputs.custom_render_cmd == '' && inputs.build_audio
+        run: |
+          if [ -f package.json ]; then
+            npm ci --no-audit --no-fund || npm install --no-audit --no-fund mathjax-full
+          fi
+          pip install --quiet numpy pillow edge-tts
+          if [ -f scripts/build_latex_svgs.mjs ]; then
+            node scripts/build_latex_svgs.mjs
+          fi
+          if [ -f scripts/generate_audio.py ]; then
+            python3 scripts/generate_audio.py
+          fi
+          if [ -f scripts/mix_audio.py ] && [ -f beats.json ] && [ -f build/voice.wav ]; then
+            BGM_ARG=""
+            if [ -f build/bgm.wav ]; then
+              BGM_ARG="--bgm build/bgm.wav --bgm-gain 0.16"
+            fi
+            python3 scripts/mix_audio.py --beats beats.json --voice build/voice.wav $BGM_ARG --output "${{ inputs.audio_file }}"
+          fi
+
+      - name: Render 28-frame visual QA contact sheet
+        if: inputs.custom_render_cmd == ''
+        run: |
+          mkdir -p build
+          node scripts/render_chunk.mjs \
+            --input "${{ inputs.scene_file }}" \
+            --contact-sheet build/qa_sheet.png \
+            --frames 28 --cols 4 \
+            --chrome /usr/bin/google-chrome
+
+      - name: Upload QA contact sheet
+        if: inputs.custom_render_cmd == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-sheet
+          retention-days: 3
+          path: build/qa_sheet.png
+
+      - name: Upload prepared audio & formula assets
+        if: inputs.custom_render_cmd == '' && inputs.build_audio
+        uses: actions/upload-artifact@v4
+        with:
+          name: prepared-assets
+          if-no-files-found: ignore
+          retention-days: 3
+          path: |
+            ${{ inputs.audio_file }}
+            beats.json
+            beats_data.js
+            latex_svgs.js
+            structures_svgs.js
+
+  render-shard:
+    needs: prepare
+    if: inputs.custom_render_cmd == ''
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download prepared assets
+        if: inputs.build_audio
+        uses: actions/download-artifact@v4
+        with:
+          name: prepared-assets
+          path: .
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install CJK fonts and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk ffmpeg
+          fc-cache -fv
+
+      - name: Render shard ${{ matrix.shard }} / ${{ inputs.shards }}
+        run: |
+          node scripts/render_chunk.mjs \
+            --input "${{ inputs.scene_file }}" \
+            --shard "${{ matrix.shard }}" \
+            --total-shards "${{ inputs.shards }}" \
+            --workers "${{ inputs.workers }}" \
+            --crf "${{ inputs.crf }}" \
+            --preset "${{ inputs.preset }}" \
+            --chrome /usr/bin/google-chrome \
+            --output "shard_${{ matrix.shard }}.mp4"
+
+      - name: Upload shard MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-shard-${{ matrix.shard }}
+          retention-days: 3
+          path: shard_${{ matrix.shard }}.mp4
+
+  merge:
+    needs: [prepare, render-shard]
+    if: always() && needs.prepare.result == 'success' && (inputs.custom_render_cmd != '' || needs.render-shard.result == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python 3.12 (custom render mode)
+        if: inputs.custom_render_cmd != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg (and fonts/deps if custom mode)
+        run: |
+          sudo apt-get update
+          if [ -n "${{ inputs.custom_render_cmd }}" ]; then
+            sudo apt-get install -y fonts-noto-cjk fonts-noto-serif-cjk librsvg2-bin ffmpeg
+            fc-cache -fv
+            if [ -f package.json ]; then
+              npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+            fi
+            if [ -f requirements.txt ]; then
+              pip install -r requirements.txt
+            else
+              pip install --quiet numpy pillow edge-tts
+            fi
+          else
+            sudo apt-get install -y ffmpeg
+          fi
+
+      - name: Download rendered shards
+        if: inputs.custom_render_cmd == ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: render-shard-*
+          path: .
+          merge-multiple: true
+
+      - name: Download prepared assets
+        if: inputs.custom_render_cmd == '' && inputs.build_audio
+        uses: actions/download-artifact@v4
+        with:
+          name: prepared-assets
+          path: .
+
+      - name: Download QA contact sheet
+        if: inputs.custom_render_cmd == ''
+        uses: actions/download-artifact@v4
+        with:
+          name: qa-sheet
+          path: build
+
+      - name: Lossless shard concatenation & audio mux
+        if: inputs.custom_render_cmd == ''
+        run: |
+          ls -1 shard_*.mp4 | sort -V | sed "s/^/file '/; s/$/'/" > concat.txt
+          cat concat.txt
+          AUDIO_ARGS=""
+          if [ -n "${{ inputs.audio_file }}" ] && [ -f "${{ inputs.audio_file }}" ]; then
+            AUDIO_ARGS="-i ${{ inputs.audio_file }} -c:a aac -b:a 192k"
+          fi
+          ffmpeg -y -hide_banner -loglevel error \
+            -f concat -safe 0 -i concat.txt \
+            $AUDIO_ARGS \
+            -c:v copy -shortest -movflags +faststart \
+            "${{ inputs.output_name }}"
+
+      - name: Run custom render command
+        if: inputs.custom_render_cmd != ''
+        run: |
+          ${{ inputs.custom_render_cmd }}
+
+      - name: Verify MP4 streams & loudness
+        run: |
+          OUT="${{ inputs.output_name }}"
+          ls -lh "$OUT"
+          {
+            echo "## Remote Render Report"
+            echo ""
+            echo "- **Output**: \`$OUT\`"
+            echo "- **Shards**: \`${{ inputs.shards }}\` × \`${{ inputs.workers }}\` workers"
+            echo "- **FFprobe**:"
+            echo '```'
+            ffprobe -hide_banner -i "$OUT" 2>&1
+            echo '```'
+            echo "- **Volume Detect**:"
+            echo '```'
+            ffmpeg -hide_banner -i "$OUT" -af volumedetect -vn -f null - 2>&1 | tail -n 10
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload final video & QA sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-output-${{ github.run_number }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            ${{ inputs.output_name }}
+            build/qa_sheet.png
+
+      - name: Publish GitHub Release (optional)
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="render-r${{ github.run_number }}"
+          gh release create "$TAG" "${{ inputs.output_name }}" \
+            --title "Video Render #${{ github.run_number }}" \
+            --notes "Automated 1080p cloud render (${{ inputs.shards }} shards x ${{ inputs.workers }} workers)."
